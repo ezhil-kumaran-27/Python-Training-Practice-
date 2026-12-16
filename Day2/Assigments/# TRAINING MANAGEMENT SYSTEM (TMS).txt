@@ -1,0 +1,520 @@
+# TRAINING MANAGEMENT SYSTEM (TMS)
+## CAPSTONE PHASE 0 – PART 2: PROBLEM FRAMING
+
+Technology: Python
+Phase: Business Problem Analysis and Algorithm Selection
+Status: Problem Framing Complete
+
+------------------------------------------------------------
+
+1. PROJECT OVERVIEW
+
+The Training Management System (TMS) is a proposed software application designed to manage and organize the training activities of an educational institution or training institute.
+
+The system aims to maintain learner information, manage courses and trainers, organize batches, handle enrollments, track attendance and record assessment scores.
+
+The main objective of this capstone phase is to understand the business problem, identify the required entities and select suitable Python data structures and algorithms to solve the identified problems efficiently.
+
+------------------------------------------------------------
+
+2. BUSINESS SCENARIO
+
+A training institute wants to develop a centralized Training Management System to manage its daily training operations.
+
+Currently, the institute handles several activities, including:
+
+- Learner registration and information management.
+- Course creation and category management.
+- Trainer assignment and management.
+- Batch creation and learner allocation.
+- Learner enrollment in courses.
+- Attendance recording and monitoring.
+- Assessment score recording and performance analysis.
+
+Managing these activities manually can create difficulties in maintaining accurate records, searching learner information, detecting duplicate enrollments and analyzing learner performance.
+
+Therefore, the institute requires a Training Management System that organizes these activities and improves the efficiency of training management.
+
+------------------------------------------------------------
+
+3. PROBLEM STATEMENT
+
+A training institute requires a centralized Training Management System (TMS) to efficiently manage its learners, courses, trainers, batches, enrollments, attendance and assessment scores.
+
+The existing manual process creates difficulties in maintaining learner records, managing course prerequisites, assigning trainers, detecting duplicate enrollments, tracking attendance and analyzing assessment performance.
+
+The proposed system will provide an organized approach to managing these activities using appropriate Python data structures and algorithms.
+
+The system aims to improve data accessibility, reduce manual errors, maintain accurate records and support effective training management.
+
+------------------------------------------------------------
+
+4. BUSINESS OBJECTIVES
+
+The main objectives of the Training Management System are:
+
+1. Maintain and manage learner information efficiently.
+2. Organize courses and course categories.
+3. Manage trainer details and expertise.
+4. Create and organize training batches.
+5. Handle learner enrollment in courses and batches.
+6. Detect and prevent duplicate enrollments.
+7. Track learner attendance records.
+8. Record and analyze assessment scores.
+9. Manage course prerequisites and learning paths.
+10. Improve data searching and processing efficiency using suitable algorithms.
+
+------------------------------------------------------------
+
+5. ENTITY IDENTIFICATION
+
+An entity represents an important object or concept about which the system stores information.
+
+The Training Management System contains the following seven major entities.
+
+ENTITY 1: LEARNER
+
+Purpose:
+Stores and manages information about learners registered in the training institute.
+
+Attributes:
+- learner_id – Unique identification number.
+- learner_name – Full name of the learner.
+- email – Email address.
+- phone – Contact number.
+
+Primary Identifier:
+learner_id
+
+Relationships:
+- A learner can have multiple enrollments.
+- A learner can have multiple attendance records.
+- A learner can have multiple assessment scores.
+
+ENTITY 2: COURSE
+
+Purpose:
+Stores information about courses offered by the training institute.
+
+Attributes:
+- course_id – Unique course identification number.
+- course_name – Name of the course.
+- category – Course category.
+- duration – Course duration.
+- description – Course details.
+
+Primary Identifier:
+course_id
+
+Relationships:
+- A course can have multiple batches.
+- A course can have multiple enrollments.
+- A course can have prerequisite courses.
+- A course can have multiple assessment records.
+
+ENTITY 3: BATCH
+
+Purpose:
+Organizes learners into groups for training sessions.
+
+Attributes:
+- batch_id – Unique batch identification number.
+- batch_name – Name of the batch.
+- start_date – Batch starting date.
+- end_date – Batch ending date.
+- course_id – Associated course ID.
+- trainer_id – Assigned trainer ID.
+
+Primary Identifier:
+batch_id
+
+Relationships:
+- A batch belongs to a course.
+- A batch is assigned to a trainer.
+- A batch can contain multiple learners through enrollments.
+
+ENTITY 4: TRAINER
+
+Purpose:
+Stores and manages trainer information.
+
+Attributes:
+- trainer_id – Unique trainer identification number.
+- trainer_name – Full name of the trainer.
+- email – Email address.
+- expertise – Area of specialization.
+
+Primary Identifier:
+trainer_id
+
+Relationships:
+- A trainer can handle multiple batches.
+- A trainer can provide training for assigned courses.
+
+ENTITY 5: ENROLLMENT
+
+Purpose:
+Maintains the relationship between learners, courses and batches.
+
+Attributes:
+- enrollment_id – Unique enrollment identification number.
+- learner_id – Enrolled learner ID.
+- course_id – Selected course ID.
+- batch_id – Assigned batch ID.
+- enrollment_date – Date of enrollment.
+- enrollment_status – Current enrollment status.
+
+Primary Identifier:
+enrollment_id
+
+Relationships:
+- An enrollment belongs to one learner.
+- An enrollment is associated with one course.
+- An enrollment is assigned to one batch.
+
+ENTITY 6: ATTENDANCE
+
+Purpose:
+Records and monitors learner attendance during training sessions.
+
+Attributes:
+- attendance_id – Unique attendance record ID.
+- learner_id – Learner identification number.
+- batch_id – Associated batch ID.
+- attendance_date – Date of attendance.
+- attendance_status – Present or Absent.
+
+Primary Identifier:
+attendance_id
+
+Relationships:
+- An attendance record belongs to one learner.
+- An attendance record is associated with one batch.
+- A learner can have multiple attendance records.
+
+ENTITY 7: ASSESSMENT_SCORE
+
+Purpose:
+Stores assessment results and helps evaluate learner performance.
+
+Attributes:
+- score_id – Unique assessment score ID.
+- learner_id – Learner identification number.
+- course_id – Course identification number.
+- assessment_name – Name of the assessment.
+- score – Marks obtained.
+- maximum_score – Maximum possible marks.
+
+Primary Identifier:
+score_id
+
+Relationships:
+- An assessment score belongs to one learner.
+- An assessment score is associated with one course.
+- A learner can have multiple assessment scores.
+
+------------------------------------------------------------
+
+6. ENTITY RELATIONSHIPS
+
+The relationships between the seven entities are explained below.
+
+1. Learner and Enrollment:
+One learner can have multiple enrollments, but each enrollment belongs to one learner.
+
+2. Course and Batch:
+One course can have multiple batches, but each batch belongs to one course.
+
+3. Trainer and Batch:
+One trainer can handle multiple batches, but each batch is assigned to one trainer.
+
+4. Learner and Attendance:
+One learner can have multiple attendance records, but each attendance record belongs to one learner.
+
+5. Learner and Assessment Score:
+One learner can have multiple assessment scores, but each assessment score belongs to one learner.
+
+6. Course and Assessment Score:
+One course can have multiple assessment scores associated with it.
+
+7. Enrollment and Batch:
+Each enrollment connects a learner to a course and an assigned batch.
+
+8. Course Prerequisites:
+A course can depend on one or more prerequisite courses.
+
+TEXTUAL ENTITY RELATIONSHIP DIAGRAM:
+
+LEARNER (1) -------- (M) ENROLLMENT
+
+COURSE (1) -------- (M) BATCH
+
+TRAINER (1) -------- (M) BATCH
+
+LEARNER (1) -------- (M) ATTENDANCE
+
+LEARNER (1) -------- (M) ASSESSMENT_SCORE
+
+COURSE (1) -------- (M) ASSESSMENT_SCORE
+
+COURSE (1) -------- (M) ENROLLMENT
+
+COURSE -------- COURSE
+(Prerequisite relationship)
+
+Note:
+1 = One
+M = Many
+
+------------------------------------------------------------
+
+7. DATA STRUCTURE AND ALGORITHM DECISION TABLE
+
+The following table maps the major TMS operations to suitable Python data structures and algorithms.
+
+OPERATION 1: SEARCH LEARNER
+
+Selected Data Structure:
+Dictionary (HashMap)
+
+Problem:
+The administrator needs to search for a learner using a unique learner ID.
+
+Reason:
+A dictionary stores information as key-value pairs and provides fast average-case lookup.
+
+TMS Example:
+learner_id = 103
+
+learners = {
+    101: "Arun",
+    102: "Bala",
+    103: "Kumar",
+    104: "Priya"
+}
+
+print(learners.get(103))
+
+Output:
+Kumar
+
+Time Complexity:
+O(1) average case.
+
+OPERATION 2: COURSE CATEGORY MANAGEMENT
+
+Selected Data Structure:
+Binary Search Tree (BST)
+
+Problem:
+The institute needs to organize and search course categories efficiently.
+
+Reason:
+A BST maintains values according to their ordering and supports efficient search and insertion when reasonably balanced.
+
+TMS Example:
+
+Course Categories:
+- Artificial Intelligence
+- Data Science
+- Python Programming
+- Web Development
+
+A BST can organize these categories using alphabetical ordering.
+
+Time Complexity:
+O(log n) average case.
+O(n) worst case.
+
+OPERATION 3: COURSE PREREQUISITES
+
+Selected Data Structure:
+Graph
+
+Problem:
+Some courses require learners to complete prerequisite courses before starting advanced courses.
+
+Reason:
+A graph represents relationships and dependencies between different courses.
+
+TMS Example:
+
+Python Basics
+      |
+      v
+Advanced Python
+      |
+      v
+Machine Learning
+
+SQL Basics
+      |
+      v
+Data Analytics
+
+Time Complexity:
+BFS and DFS: O(V + E)
+
+Where:
+V = Number of vertices.
+E = Number of edges.
+
+OPERATION 4: DUPLICATE ENROLLMENT DETECTION
+
+Selected Data Structure:
+Set
+
+Problem:
+The system must identify duplicate learner enrollments and prevent the same learner from enrolling in the same course and batch more than once.
+
+Reason:
+A set stores unique values and provides efficient average-case membership checking.
+
+TMS Example:
+
+enrollment_ids = [101, 102, 103, 102, 104, 103]
+
+unique_ids = set(enrollment_ids)
+
+print(unique_ids)
+
+Output:
+{101, 102, 103, 104}
+
+Time Complexity:
+O(n) to build a set from n records.
+
+Note:
+For actual enrollment detection, use a unique combination such as (learner_id, course_id, batch_id), rather than checking learner IDs alone.
+
+OPERATION 5: ROLLING ATTENDANCE AVERAGE
+
+Selected Algorithm:
+Sliding Window
+
+Problem:
+The administrator needs to calculate average attendance over consecutive training days.
+
+Reason:
+Sliding Window efficiently calculates the sum and average of consecutive elements without recalculating the entire window.
+
+TMS Example:
+
+attendance = [80, 90, 70, 85, 95, 75, 100]
+
+Window Size = 3
+
+First Window:
+(80 + 90 + 70) / 3 = 80%
+
+Second Window:
+(90 + 70 + 85) / 3 = 81.67%
+
+Maximum Three-Day Average:
+90%
+
+Time Complexity:
+O(n)
+
+OPERATION 6: FIND A PAIR OF ASSESSMENT SCORES
+
+Selected Algorithm:
+Two-Pointer Technique
+
+Problem:
+The institute wants to identify two assessment scores whose sum equals a specified target.
+
+Reason:
+Two-Pointer efficiently searches a sorted list by moving two indexes based on the calculated sum.
+
+TMS Example:
+
+scores = [10, 20, 30, 40, 50, 60, 70]
+
+target = 90
+
+Valid Pair:
+20 + 70 = 90
+
+Positions:
+1 and 6 (zero-based indexing).
+
+Time Complexity:
+O(n), provided the input is already sorted.
+
+------------------------------------------------------------
+
+8. DECISION TABLE – SUMMARY
+
+| Operation | Data Structure / Algorithm | Time Complexity |
+| Search learner | Dictionary / HashMap | O(1) average |
+| Course category management | Binary Search Tree | O(log n) average |
+| Course prerequisites | Graph | O(V + E) for BFS/DFS |
+| Duplicate enrollment detection | Set | O(n) to process all records |
+| Rolling attendance average | Sliding Window | O(n) |
+| Find a pair of scores | Two-Pointer | O(n) |
+
+------------------------------------------------------------
+
+9. PROJECT SCOPE
+
+IN SCOPE:
+
+1. Learner information management.
+2. Course and category management.
+3. Trainer information management.
+4. Batch organization.
+5. Enrollment management.
+6. Duplicate enrollment detection.
+7. Attendance tracking and analysis.
+8. Assessment score management.
+9. Course prerequisite representation.
+10. Implementation of selected Python data structures and algorithms.
+
+OUT OF SCOPE FOR THE CURRENT PHASE:
+
+1. Web-based user interface.
+2. Mobile application.
+3. Payment gateway integration.
+4. Email and SMS notifications.
+5. Cloud deployment.
+6. Database integration.
+7. Authentication and authorization implementation.
+
+TECHNOLOGY:
+
+Programming Language: Python
+
+Current Phase:
+Business analysis, entity identification and algorithm/data-structure selection.
+
+The current phase does not require the development of a complete application.
+
+------------------------------------------------------------
+
+10. EXPECTED OUTCOME
+
+After completing Phase 0, the following outcomes are expected:
+
+1. A clear understanding of the TMS business problem.
+2. Identification of all seven major business entities.
+3. Understanding of relationships between entities.
+4. Selection of suitable Python data structures and algorithms.
+5. Understanding of how algorithms solve real-world training management problems.
+6. A structured foundation for developing the Product Backlog in the next phase.
+
+------------------------------------------------------------
+
+11. CONCLUSION
+
+The TMS Capstone Phase 0 – Problem Framing establishes the business foundation for the Training Management System.
+
+The business problem has been identified, seven major entities have been defined, and suitable Python data structures and algorithms have been selected for the required operations.
+
+Dictionary, Binary Search Tree, Graph, Set, Sliding Window and Two-Pointer techniques will help solve different data management and analysis problems within the proposed system.
+
+This problem-framing document will serve as the foundation for the next phase, where the identified business requirements will be converted into a Product Vision, Epics, Features, User Stories and a Product Backlog using Agile and Scrum practices.
+
+STATUS: PHASE 0 – PROBLEM FRAMING COMPLETE.
+
+NEXT PHASE: PRODUCT VISION AND PRODUCT BACKLOG DEVELOPMENT.

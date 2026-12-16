@@ -1,0 +1,153 @@
+Problem A – Maximum Three-Day Attendance
+attendance = [20, 18, 22, 19, 21, 25, 23]
+Find the maximum attendance total over any three consecutive days.
+ 
+Problem B – Rolling Average of Assessment Scores
+scores = [70, 80, 90, 60, 85, 95]
+Calculate the average of every three consecutive scores.
+Expected output:
+[80.0, 76.67, 78.33, 80.0]
+ 
+ 
+Problem C – Longest Attendance Streak
+Given:
+attendance = [1, 1, 0, 1, 1, 1, 0, 1]
+Here, 1 means present and 0 means absent.
+Find the longest consecutive attendance streak.
+Expected answer: 3.
+
+Challenge 1: Course Prerequisite Path Finder
+
+courses = {    "Python Basics": ["Advanced Python"],    "Advanced Python": ["Machine Learning"],    "SQL": ["Data Analytics"],    "Machine Learning": []}
+ 
+ 
+Task--:
+
+- Implement BFS.
+
+- Find a path from Python Basics to Machine Learning.
+
+- Return the path or None.
+
+Challenge 2: Duplicate Learner Detection
+
+learner_ids = [101, 102, 103, 101, 104, 102, 105]
+ 
+ 
+Task:
+
+- Use a Set.
+
+- Identify duplicate learner IDs.
+
+- Do not use nested loops.
+
+Expected output:
+
+[101, 102]
+
+Part C: TMS Capstone Problem Framing – 15 minutes
+
+What you should say:
+ 
+"From Day 1, we have been solving individual problems related to our Training Management System. Now we will bring everything together.
+ 
+Before developing an application, we must clearly understand the business problem, identify the entities and decide how we will manage the data."
+ 
+Explain the TMS scenario:
+ 
+"A training institute wants to develop a Training Management System to manage learners, courses, trainers, batches, enrollments, attendance and assessment scores."
+ 
+ 
+CAPSTONE Phase 0, Part 2 - PROBLEM FRAMING COMPLETE.
+Technology: Python (analysis and algorithm level).
+What trainees build: the capstone business problem statement, entity list and the algorithm/data-structure decision table.
+Deliverable: problem statement + entity list + decision table - the direct input to the Day 3 product backlog.
+
+
+
+
+
+Homework
+ 
+ 
+ 
+ 
+Python Foundation Training – Day 2 Homework
+Topics: Trees, Hashing, Graphs, Two-Pointer and Sliding Window
+Instructions:
+Complete the assignments using Python.
+Submit source code with sample outputs.
+Explain your approach and time complexity.
+Handle appropriate edge cases.
+Assignment 1: Binary Search Tree
+Create a Binary Search Tree (BST) using a Node class.
+Tasks:
+Insert the following values: [50, 30, 70, 20, 40, 60, 80].
+Implement Inorder Traversal.
+Implement Preorder Traversal.
+Implement Postorder Traversal.
+Search for a given value in the BST.
+Assignment 2: Hashing
+You are managing learner records in a Training Management System.
+Given:
+learner_ids = [101, 102, 103, 104, 102, 105, 103, 106]
+Tasks:
+Identify duplicate learner IDs using a set.
+Create a dictionary of learners with learner ID as the key and learner name as the value.
+Search for a learner using their ID.
+Update a learner's name.
+Compare dictionary lookup with searching through a list.
+Assignment 3: Graphs – BFS and DFS
+Consider the following course prerequisites:
+Python Basics → Advanced Python
+Advanced Python → Machine Learning
+SQL Basics → Data Analytics
+Tasks:
+Represent the graph using an adjacency list.
+Represent the same graph using an adjacency matrix.
+Implement BFS traversal.
+Implement DFS traversal.
+Find a path from Python Basics to Machine Learning using BFS.
+Assignment 4: Two-Pointer Technique
+Given a sorted list of assessment scores:
+scores = [10, 20, 30, 40, 50, 60, 70]
+Tasks:
+Find two scores whose sum equals 90.
+Use the Two-Pointer technique.
+Return the positions of the two scores.
+Explain why the input list must be sorted for this approach.
+Assignment 5: Sliding Window Technique
+Given attendance percentages over seven days:
+attendance = [80, 90, 70, 85, 95, 75, 100]
+Tasks:
+Find the maximum total attendance percentage over any three consecutive days.
+Calculate the average attendance for each group of three consecutive days.
+Implement the solution using the Sliding Window technique.
+Explain how the window moves through the list.
+Capstone Assignment – Problem Framing
+Prepare a problem statement for a Training Management System (TMS).
+Include the following entities:
+Learner
+Course
+Batch
+Trainer
+Enrollment
+Attendance
+Assessment_Score
+Create a decision table mapping each operation to a suitable data structure or algorithm.
+Operation	Suggested data structure / algorithm
+Search learner	Dictionary / HashMap
+Course category management	BST
+Course prerequisites	Graph
+Duplicate enrollment detection	Set
+Rolling attendance average	Sliding Window
+Find a pair of scores	Two-Pointer
+Submission Deliverables:
+Problem statement
+Entity list
+Decision table
+Python code for assignments
+Sample outputs
+Important: Be prepared to explain your approach, edge cases, and time complexity in the next session.
+Submission: Bring your completed work to the next training session.

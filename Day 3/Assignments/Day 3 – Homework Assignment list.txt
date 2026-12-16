@@ -1,0 +1,79 @@
+Day 3 – Homework Assignment
+Capstone Sprint 0: Planning, Part 1
+Project: Training Management System (TMS) 
+Tools: JIRA + Scrum
+Task 1: Epic Breakdown and User Stories
+Break the following two Epics into User Stories:
+1. Enrollment Management
+2. Attendance Management
+For each Epic:
+• Create at least 3 User Stories.
+• Follow the format: 
+As a [role], I want [goal], so that [benefit].
+• Write at least 2 Acceptance Criteria for each story using Given–When–Then.
+• Validate every story using INVEST criteria.
+• Assign a MoSCoW priority.
+• Estimate each story using Fibonacci Story Points (1, 2, 3, 5 or 8).
+Task 2: JIRA Hands-on
+Publish your work on the TMS JIRA board.
+Requirements:
+• Create both Epics.
+• Link the relevant User Stories to each Epic.
+• Add Acceptance Criteria in the Description field.
+• Set priority and story-point estimates.
+• Ensure all stories are visible on the JIRA backlog.
+Task 3: Scrum Knowledge Assessment
+Prepare for a 15-question MCQ assessment covering:
+1. Scrum roles and responsibilities.
+2. Scrum events and ceremonies.
+3. Scrum artifacts and commitments.
+4. Sprint and Sprint Goal.
+5. Story Points and Fibonacci scale.
+6. Velocity and Sprint Burndown.
+7. Definition of Done (DoD) vs Definition of Ready (DoR).
+8. Product Backlog vs Sprint Backlog.
+Task 4: Team Agreements
+Document the following for your TMS project:
+• At least 3 Definition of Ready (DoR) criteria.
+• At least 3 Definition of Done (DoD) criteria.
+• One clear Sprint Goal.
+Submission Checklist
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+Submission: Share your JIRA project/board link with your trainer.
+Evaluation Criteria:
+• Quality of Product Vision and Backlog.
+• Clarity and completeness of User Stories.
+• Quality of Acceptance Criteria.
+• Correct use of DoR and DoD.
+• Prioritisation and estimation justification.
+• Proper JIRA organisation and linking.
+Note: No separate coding assignment is required. Focus on Scrum artifacts, backlog quality and Planning Poker concepts.
+All work published on the JIRA board.
+Sprint Goal defined.
+DoR and DoD documented.
+Fibonacci Story Points assigned.
+MoSCoW priorities assigned.
+INVEST criteria reviewed.
+Minimum 12 Acceptance Criteria written.
+Minimum 6 User Stories created.
+Attendance Management Epic created.
+Enrollment Management Epic created.

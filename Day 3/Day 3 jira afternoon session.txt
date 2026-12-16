@@ -1,0 +1,15 @@
+JIRA (Industry-Standard Tool) - hands-on: trainees create the project, board, epics and story states themselves
+Interview drill: role-play PO / Scrum Master / Developer question sets"
+ 
+User Stories, Backlog & Estimation (Workshop)
+"NEW - hands-on workshop, trainees produce every artifact themselves:
+Write the Product Vision statement for the capstone
+Build the Product Backlog from the Day 2 problem statement and raw business requirements
+Break Epics into Features and User Stories
+User story format: As a <role>, I want <goal>, so that <benefit>
+INVEST criteria applied to every story written; rewrite the weak ones
+Write Acceptance Criteria in Given / When / Then form
+Definition of Ready (DoR) and Definition of Done (DoD) - the team writes and agrees its own
+Backlog prioritisation (business value vs effort / MoSCoW)
+Story Points vs hours; Fibonacci scale and choosing a reference story
+Planning Poker - full facilitated round on 8-10 capstone stories, including discussion of outliers"

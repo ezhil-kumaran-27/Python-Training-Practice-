@@ -1,0 +1,265 @@
+
+A. Brute Force
+1. Find all duplicate numbers in a list.
+2. Find all pairs whose sum equals a given target.
+3. Find the largest and smallest number in an array.
+4. Check whether a string is a palindrome using a simple approach.
+ 
+ 
+B. Greedy Approach
+5. Implement the Coin Change problem.
+6. Select the maximum number of non-overlapping activities.
+7. Find the minimum number of platforms required for trains (challenge).
+8. Select jobs to maximize profit using a deadline-based greedy strategy (challenge).
+ 
+ 
+C. Divide and Conquer
+9. Find the maximum element in an array using recursion.
+10. Find the minimum and maximum elements using Divide and Conquer.
+11. Implement Merge Sort.
+12. Implement Quick Sort.
+ 
+ 
+D. Dynamic Programming
+13. Generate the Fibonacci series using Dynamic Programming.
+14. Solve the Climbing Stairs problem.
+15. Find the minimum number of coins required to make a given amount.
+16. Find the maximum sum of non-adjacent elements in an array.
+
+
+
+Python Foundation Training
+
+Homework Assignment – Day 1
+Topic: Algorithms and Data Structures
+Project: Training Management System (TMS)
+Submission: Python source code (.py) + explanation document
+Assignment 1: Search Learners by Course
+Scenario: The TMS application needs to retrieve all learners enrolled in a particular course.
+Sample data:
+learners = [
+    {"id": 101, "name": "Amit", "course": "Python"},
+    {"id": 102, "name": "Neha", "course": "Java"},
+    {"id": 103, "name": "Raj", "course": "Python"},
+    {"id": 104, "name": "Priya", "course": "SQL"},
+    {"id": 105, "name": "Karan", "course": "Python"}
+]
+Task:
+Implement search_by_course(learners, course_name).
+Requirements:
+Use Linear Search.
+Return all learners belonging to the given course.
+Return an empty list if no learner is found.
+Do not use built-in filtering methods.
+Assignment 2: Sort Learners by Assessment Score
+Scenario: The trainer wants to identify the highest-performing learners.
+Sample data:
+learners = [
+    {"id": 101, "name": "Amit", "score": 75},
+    {"id": 102, "name": "Neha", "score": 92},
+    {"id": 103, "name": "Raj", "score": 68},
+    {"id": 104, "name": "Priya", "score": 85},
+    {"id": 105, "name": "Karan", "score": 92}
+]
+Task:
+Implement sort_by_score(learners).
+Requirements:
+Use Insertion Sort.
+Sort scores in descending order.
+Preserve the original learner records.
+Handle learners having equal scores.
+Assignment 3: Detect Duplicate Enrollments
+Scenario: The TMS application must identify learners enrolled multiple times in the same course.
+Sample data:
+enrollments = [
+    (101, "Python"),
+    (102, "Java"),
+    (103, "Python"),
+    (101, "Python"),
+    (104, "SQL"),
+    (102, "Java"),
+    (105, "Python")
+]
+Task:
+Implement find_duplicate_enrollments(enrollments).
+Requirements:
+Use a Set.
+Do not use nested loops.
+Return each duplicate enrollment only once.
+Explain why a Set is suitable for this problem.
+Assignment 4: Calculate Attendance Percentage
+Scenario: The trainer wants to calculate the attendance percentage of each learner.
+Sample data:
+attendance = [
+    {"id": 101, "name": "Amit", "present": 18, "total": 20},
+    {"id": 102, "name": "Neha", "present": 15, "total": 20},
+    {"id": 103, "name": "Raj", "present": 20, "total": 20},
+    {"id": 104, "name": "Priya", "present": 12, "total": 20}
+]
+Task:
+Implement calculate_attendance_percentage(attendance).
+Requirements:
+Calculate attendance percentage for each learner.
+Use a loop.
+Return learner names with their attendance percentages.
+Handle the case where total classes are zero.
+Formula:
+Attendance Percentage = (Present Classes / Total Classes) * 100
+Assignment 5: Find the Top Two Learners
+Scenario: The TMS application needs to identify the two learners with the highest assessment scores.
+Sample data:
+learners = [
+    {"id": 101, "name": "Amit", "score": 75},
+    {"id": 102, "name": "Neha", "score": 92},
+    {"id": 103, "name": "Raj", "score": 68},
+    {"id": 104, "name": "Priya", "score": 85},
+    {"id": 105, "name": "Karan", "score": 88}
+]
+
+
+Task:
+Implement find_top_two(learners).
+Requirements:
+Find the top two learners without using sort() or sorted().
+Use a single traversal of the list.
+Handle an empty list and a list containing only one learner.
+Submission Guidelines
+For each assignment, submit:
+Problem understanding.
+Algorithm or approach selected.
+Data structure used and reason.
+Python implementation.
+At least three test cases, including edge cases.
+Expected output and actual output.
+Time complexity.
+Auxiliary space complexity.
+Additional Questions
+Answer briefly:
+What is the difference between Linear Search and Binary Search?
+Why does Binary Search require sorted data?
+What is the difference between a Stack and a Queue?
+Why is a Set useful for duplicate detection?
+What is the difference between O(n) and O(n²) time complexity?
+Important: Write your own code. Be prepared to explain your implementation and complexity during the next
+
+
+
+
+
+
+
+
+
+
+Python Foundation Training
+Session 5: Hands-on Problem Solving Lab I
+Duration: 90 Minutes
+Activity: Pair Programming
+Project Context: Training Management System (TMS)
+Objective
+Apply the Python data structures and problem-solving techniques learned in previous sessions to solve practical problems related to a Training Management System.
+Instructions
+Work in pairs and solve all four problems.
+For each problem, follow these steps:
+Understand and restate the problem in your own words.
+Identify constraints and possible edge cases.
+Select an appropriate data structure and explain your choice.
+Perform a manual dry run using sample data.
+Write and execute your Python code.
+Explain the time and auxiliary space complexity.
+Problem 1: Search a Learner
+Scenario: The TMS application needs to find learner details using a learner ID.
+Sample Data:
+learners = [
+    {"id": 101, "name": "Amit", "course": "Python"},
+    {"id": 102, "name": "Neha", "course": "Java"},
+    {"id": 103, "name": "Raj", "course": "Python"},
+    {"id": 104, "name": "Priya", "course": "SQL"}
+]
+Task: Implement the following function:
+search_learner(learners, learner_id)
+Requirements:
+Use Linear Search.
+Do not use built-in search methods.
+Return the learner dictionary if found.
+Return None if the learner does not exist.
+Test your function:
+print(search_learner(learners, 103))
+print(search_learner(learners, 105))
+
+Problem 2: Sort a Batch Roster
+Scenario: A trainer wants to arrange learners according to their assessment scores in descending order.
+Sample Data:
+learners = [
+    {"id": 101, "name": "Amit", "score": 75},
+    {"id": 102, "name": "Neha", "score": 92},
+    {"id": 103, "name": "Raj", "score": 68},
+    {"id": 104, "name": "Priya", "score": 85}
+]
+Task: Implement the following function:
+sort_learners(learners)
+Requirements:
+Implement Bubble Sort manually.
+Sort learners by score in descending order.
+Do not use sort() or sorted().
+Return the sorted list.
+Expected order:
+Neha – 92
+Priya – 85
+Amit – 75
+Raj – 68
+Problem 3: Detect Duplicate Enrollments
+Scenario: A learner should not be enrolled more than once in the same course. Identify duplicate enrollment records.
+Sample Data:
+enrollments = [
+    (101, "Python"),
+    (102, "Java"),
+    (103, "Python"),
+    (101, "Python"),
+    (104, "SQL"),
+    (102, "Java")
+]
+Task: Implement the following function:
+find_duplicate_enrollments(enrollments)
+Requirements:
+Use a Set to track previously encountered enrollments.
+Do not use nested loops.
+Return all duplicate enrollment records.
+Each duplicate record should appear only once in the result.
+Expected output:
+[(101, "Python"), (102, "Java")]
+Problem 4: Compute Running Attendance Total
+Scenario: The TMS application records daily attendance. Calculate the cumulative attendance total after each day.
+Sample Data:
+daily_attendance = [20, 18, 22, 19, 21]
+Task: Implement the following function:
+running_attendance(attendance)
+Requirements:
+Use a loop and an accumulator variable.
+Do not use sum().
+Return a list containing the cumulative attendance after each day.
+Expected output:
+[20, 38, 60, 79, 100]
+Submission Requirements
+For every problem, submit:
+Problem understanding.
+Selected data structure and reason.
+Dry-run explanation.
+Complete Python code.
+Test cases and outputs.
+Time complexity.
+Auxiliary space complexity.
+Code Quality Expectations
+Use meaningful variable and function names.
+Follow proper indentation.
+Write readable and reusable functions.
+Handle appropriate edge cases.
+Avoid unnecessary code duplication.
+Final Discussion
+Be prepared to explain your solution to the trainer:
+Why did you choose this data structure?
+What edge cases did you consider?
+Can you explain your code step by step?
+What is the time complexity?
+Can you suggest an alternative approach?
+Important: The objective is not just to get the correct output. You must be able to explain your problem-solving approach and justify your data-structure selection.
