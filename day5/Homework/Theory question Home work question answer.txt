@@ -1,0 +1,104 @@
+Home work question answer:
+1. difference between sql and nosql:
+SQl:--
+Relational database	
+Stores data in tables	
+Generally uses predefined schemas	
+Uses SQL	
+Supports relationships using keys and joins	
+
+NoSQL:--
+Non-relational database models
+Can store documents, key-value pairs, graphs, etc.
+Some NoSQL databases support flexible schemas
+Uses database-specific query APIs
+Relationships may use references or embedded documents
+
+
+
+2. Explain ACID properties with examples:--
+ACID ensures reliable database transactions.
+Property  ->	Meaning	TMS example
+Atomicity  ->	All operations succeed or fail together	Enrollment and related transaction changes
+Consistency ->	Data remains valid	Invalid Learner_ID is rejected
+Isolation ->	Concurrent transactions don't interfere improperly	Two admins enrolling learners simultaneously
+Durability  ->	Committed changes persist	Enrollment remains saved after restart
+
+
+3. Explain BASE properties:---
+BASE is an approach commonly associated with distributed systems and eventual consistency.
+Property	Meaning
+Basically Available  -->	System aims to remain available
+Soft State  ->	Data may temporarily change as updates propagate
+Eventual Consistency -->	Replicas are expected to become consistent over time
+
+4. Difference between relational and document databases
+Relational Database:---
+- Stores data in tables.
+- Uses rows and columns.
+- Supports foreign keys and joins.
+- Example: SQL Server.
+
+Document Database:--
+- Stores data in documents.
+- Uses collections.
+- Supports nested structures.
+- Example: MongoDB.
+
+5. Why is SQL Server suitable for Enrollment and Attendance?
+SQL Server is suitable because:--
+1. Enrollment involves relationships between learners, courses and batches.
+2. Foreign keys help maintain valid relationships.
+3. Transactions protect data consistency.
+4. Constraints prevent invalid records.
+5. SQL JOIN operations help generate reports.
+
+
+6. Why is MongoDB suitable for Course Content and Learner Feedback?
+MongoDB is suitable because:---
+1. Course content can have different structures.
+2. Feedback documents may contain flexible additional fields.
+3. Documents support nested information.
+4. JSON-like documents are convenient for application development.
+5. Schema validation can still enforce important data rules.
+
+7. What is Polyglot Persistence?
+Polyglot Persistence means using multiple database technologies in the same application based on their strengths.
+Example in TMS:
+- SQL Server stores learner, course, enrollment and attendance information.
+- MongoDB stores course content, feedback and activity logs.
+
+8. What are the four SQL Server system databases?
+Database	Purpose
+master	Stores server-level configuration and information
+model	Template used when creating new databases
+msdb	Stores SQL Server Agent jobs and related information
+tempdb	Stores temporary objects and intermediate data
+
+
+9. What are the three MongoDB system databases?
+Database	Purpose
+admin	Administration and authentication information
+local	Instance-specific information, including replication-related data
+config	Metadata used by sharded clusters
+command:-- show dbs;
+
+
+10. Difference between DELETE, TRUNCATE and DROP
+Feature	  DELETE	                                    TRUNCATE	                               DROP
+Purpose	             Removes selected or all rows	Removes all rows	                Removes entire table
+WHERE	             Supported	                       Not supported	                        Not applicable
+Table structure	      Remains	                       Remains	                                   Removed
+Identity reset	       Normally does not reset	      Resets identity counter	                Table removed
+SQL Server rollback	Yes, within a transaction	Yes, within a transaction	         Yes, within a transaction
+Examples:
+
+DELETE
+DELETE FROM Learner
+WHERE Learner_ID = 101;
+
+TRUNCATE
+TRUNCATE TABLE DataType_Demo;
+
+DROP
+DROP TABLE DataType_Demo;

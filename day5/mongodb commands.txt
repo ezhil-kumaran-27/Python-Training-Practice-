@@ -1,0 +1,378 @@
+TMS_DB> db.learner_feedback.find()
+[
+  { _id: ObjectId('6b24d2ea73315391d8095e5b') },
+  {
+    _id: ObjectId('6b24d35873315391d8095e5c'),
+    learner_id: 101,
+    learner_name: 'Amit',
+    feedback: 'Trainer is good',
+    rating: 5
+  }
+]
+TMS_DB> db.createCollection("course_content")
+{ ok: 1 }
+TMS_DB> db.createCollection("learner_feedback")
+{ ok: 1 }
+TMS_DB> db.createCollection("activity log")
+{ ok: 1 }
+TMS_DB> show collections
+activity log
+course_content
+learner_feedback
+TMS_DB> db.course_content.insertOne({});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b24fee9278edf69042f6096')
+}
+TMS_DB> db.course_content.insertOne({ course_id:1, course_name:"Python",modules:["python basics,functions","oop","database"],durations:30,active:true});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b24ff74278edf69042f6097')
+}
+TMS_DB> db.activity_log.insertOne({});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b24ffb7278edf69042f6098')
+}
+TMS_DB> db.activity_log.insertOne({user_id:101,action:"course Enrolled",activity_date:new Date(),details:{course_id:1,course_name:"Python"}});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b250024278edf69042f6099')
+}
+TMS_DB> show dbs
+TMS_DB  192.00 KiB
+admin    40.00 KiB
+config   72.00 KiB
+local    64.00 KiB
+TMS_DB> db.learner_feedback.find()
+[
+  { _id: ObjectId('6b24d2ea73315391d8095e5b') },
+  {
+    _id: ObjectId('6b24d35873315391d8095e5c'),
+    learner_id: 101,
+    learner_name: 'Amit',
+    feedback: 'Trainer is good',
+    rating: 5
+  }
+]
+TMS_DB> db.learner_feedback.insertMany([{learner_id:102,learner_name:"neha",feedback:"Good explaination",rating:4},{learner_id:103,learner_name:"rahi",feedback:"Medium explaination, need more coding practice",rating:3}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b250571278edf69042f609a'),
+    '1': ObjectId('6b250571278edf69042f609b')
+  }
+}
+TMS_DB> db.learner_feedback.find()
+[
+  { _id: ObjectId('6b24d2ea73315391d8095e5b') },
+  {
+    _id: ObjectId('6b24d35873315391d8095e5c'),
+    learner_id: 101,
+    learner_name: 'Amit',
+    feedback: 'Trainer is good',
+    rating: 5
+  },
+  {
+    _id: ObjectId('6b250571278edf69042f609a'),
+    learner_id: 102,
+    learner_name: 'neha',
+    feedback: 'Good explaination',
+    rating: 4
+  },
+  {
+    _id: ObjectId('6b250571278edf69042f609b'),
+    learner_id: 103,
+    learner_name: 'rahi',
+    feedback: 'Medium explaination, need more coding practice',
+    rating: 3
+  }
+]
+TMS_DB> db.learner_feedback.findOne({learner_id:101})
+{
+  _id: ObjectId('6b24d35873315391d8095e5c'),
+  learner_id: 101,
+  learner_name: 'Amit',
+  feedback: 'Trainer is good',
+  rating: 5
+}
+TMS_DB> db.learner_feedback.find({rating:{$gt:3}})
+[
+  {
+    _id: ObjectId('6b24d35873315391d8095e5c'),
+    learner_id: 101,
+    learner_name: 'Amit',
+    feedback: 'Trainer is good',
+    rating: 5
+  },
+  {
+    _id: ObjectId('6b250571278edf69042f609a'),
+    learner_id: 102,
+    learner_name: 'neha',
+    feedback: 'Good explaination',
+    rating: 4
+  }
+]
+TMS_DB> db.learner_feedback.updateOne({learner_id:101},{ $set:{ rating:4,feedback:"Good Training"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+
+
+
+
+
+
+
+
+TMS_DB> db.learner_feedback.deleteOne({learner_id:103});
+
+{ acknowledged: true, deletedCount: 1 }
+
+TMS_DB> db.learner_feedback.find()
+
+[
+
+  { _id: ObjectId('6b24d2ea73315391d8095e5b') },
+
+  {
+
+    _id: ObjectId('6b24d35873315391d8095e5c'),
+
+    learner_id: 101,
+
+    learner_name: 'Amit',
+
+    feedback: 'Good Training',
+
+    rating: 4
+
+  },
+
+  {
+
+    _id: ObjectId('6b250571278edf69042f609a'),
+
+    learner_id: 102,
+
+    learner_name: 'neha',
+
+    feedback: 'Good explaination',
+
+    rating: 4
+
+  }
+
+]
+ 
+-------------------------------------------------------
+
+
+
+TMS_DB> db.createCollection("validated_feedback",{validator:{$jsonSchema:{bsonType:"object",required:["learner_id","ratung","feedback"],properties:{learner_id:{bsonType:"int",minimum:1,maximum:150},feedback:{bsonType:"string"}}}}})
+MongoServerError[NamespaceExists]: namespace 'TMS_DB.validated_feedback' already exists, but with different options: { uuid: UUID("2348c1ef-3012-475f-a7e5-9e99710d3583"), validator: { $jsonSchema: { bsonType: "object", required: [ "learner_id", "ratung", "feedback" ], properties: { learner_id: { bsonType: "int", minimum: 1, maximum: 5 }, feedback: { bsonType: "string" } } } } }, requested: { validator: { $jsonSchema: { bsonType: "object", required: [ "learner_id", "ratung", "feedback" ], properties: { learner_id: { bsonType: "int", minimum: 1, maximum: 150 }, feedback: { bsonType: "string" } } } } }
+TMS_DB> db.validated_feedback.drop()
+true
+TMS_DB> db.createCollection("validated_feedback",{validator:{$jsonSchema:{bsonType:"object",required:["learner_id","ratung","feedback"],properties:{learner_id:{bsonType:"int",minimum:1,maximum:150},feedback:{bsonType:"string"}}}}})
+{ ok: 1 }
+TMS_DB> db.validated_feedback.insertOne({learner_id:NumberInt(101),rating:NumberInt(5),feedback:"Excellent Training"})
+Uncaught:
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: ObjectId('6b250d53278edf69042f609d'),
+  details: {
+    operatorName: '$jsonSchema',
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: 'required',
+        specifiedAs: { required: [ 'learner_id', 'ratung', 'feedback' ] },
+        missingProperties: [ 'ratung' ]
+      }
+    ]
+  }
+}
+TMS_DB> db.createCollection("validated_feedback",{validator:{$jsonSchema:{bsonType:"object",required:["learner_id","rating","feedback"],properties:{learner_id:{bsonType:"int",minimum:1,maximum:150},feedback:{bsonType:"string"}}}}})
+MongoServerError[NamespaceExists]: namespace 'TMS_DB.validated_feedback' already exists, but with different options: { uuid: UUID("7d6da3f6-68eb-43cc-84de-3454d0de2213"), validator: { $jsonSchema: { bsonType: "object", required: [ "learner_id", "ratung", "feedback" ], properties: { learner_id: { bsonType: "int", minimum: 1, maximum: 150 }, feedback: { bsonType: "string" } } } } }, requested: { validator: { $jsonSchema: { bsonType: "object", required: [ "learner_id", "rating", "feedback" ], properties: { learner_id: { bsonType: "int", minimum: 1, maximum: 150 }, feedback: { bsonType: "string" } } } } }
+TMS_DB> db.validated_feedback.drop()
+true
+TMS_DB> db.createCollection("validated_feedback",{validator:{$jsonSchema:{bsonType:"object",required:["learner_id","rating","feedback"],properties:{learner_id:{bsonType:"int",minimum:1,maximum:150},feedback:{bsonType:"string"}}}}})
+{ ok: 1 }
+TMS_DB> db.validated_feedback.insertOne({learner_id:NumberInt(101),rating:NumberInt(5),feedback:"Excellent Training"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b250dd1278edf69042f609e')
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+$gt
+
+$lt
+
+$gte
+
+$lte
+
+$eq
+
+$ne
+
+ 
+
+
+
+Day 5 – Homework Assignment
+Database Fundamentals – SQL Server & MongoDB
+Project: Training Management System (TMS)
+Objective
+Apply database design, normalization, SQL Server operations, constraints and MongoDB CRUD operations through practical exercises.
+Task 1 – SQL Server Database Design
+Create a database named TMS_DB.
+Create the following seven tables:
+Learner
+Course
+Batch
+Trainer
+Enrollment
+Attendance
+Assessment_Score
+Requirements
+Define a Primary Key for every table.
+Establish appropriate Foreign Key relationships.
+Apply NOT NULL constraints.
+Apply UNIQUE constraints wherever required.
+Apply CHECK constraints wherever appropriate.
+Apply DEFAULT constraints wherever appropriate.
+Practical Operations
+Insert at least 5 learner records.
+Insert at least 3 course records.
+Insert at least 3 trainer records.
+Insert at least 3 batch records.
+Insert at least 5 enrollment records.
+Insert attendance records for enrolled learners.
+Insert assessment scores for enrolled learners.
+Display all records using SELECT.
+Retrieve learners using WHERE conditions.
+Update one learner or course record.
+Delete one record that has no dependent records.
+Write a JOIN query to display learner name, course name, batch name and trainer name.
+Write a query to display attendance and assessment details.
+Demonstrate one invalid Foreign Key insertion and capture the error.
+Task 2 – Database Normalization
+Consider the following unnormalized attendance data:
+Learner_ID	Learner_Name	Course	Trainer	Attendance_Dates
+101	Amit	Python	Bhavna	14-Dec, 15-Dec
+102	Nisha	Python	Bhavna	14-Dec, 16-Dec
+103	Ravi	Java	Amit	15-Dec, 16-Dec
+Perform the following:
+Identify the problems in the unnormalized structure.
+Convert the data into First Normal Form (1NF).
+Convert the resulting structure into Second Normal Form (2NF).
+Convert it into Third Normal Form (3NF).
+Identify the Primary Keys and Foreign Keys.
+Draw the final Entity Relationship Diagram (ERD).
+Explain how normalization reduces data redundancy and prevents insertion, update and deletion anomalies.
+Task 3 – MongoDB Database and Collections
+Create or select the database:
+use TMS_DB
+Create these three collections:
+course_content
+learner_feedback
+activity_log
+Insert Documents
+Insert at least 3 documents into each collection.
+Use suitable fields and meaningful sample data.
+CRUD Operations
+Perform the following:
+Insert one document using insertOne().
+Insert multiple documents using insertMany().
+Retrieve all documents using find().
+Retrieve one document using findOne().
+Apply filters using $gt, $lt or $eq.
+Update a document using updateOne().
+Update multiple documents using updateMany().
+Delete one document using deleteOne().
+Delete multiple documents using deleteMany().
+Task 4 – MongoDB Schema Validation
+Create a collection named validated_feedback.
+Apply JSON Schema validation with these rules:
+learner_id must be an integer.
+rating must be an integer between 1 and 5.
+feedback must be a string.
+All three fields must be mandatory.
+Perform the following:
+Insert one valid document.
+Insert one invalid document with rating 8.
+Observe and capture the validation error.
+Explain why MongoDB rejected the invalid document.
+Task 5 – SQL vs NoSQL Concepts
+Answer the following questions:
+What is the difference between SQL and NoSQL?
+Explain ACID properties with examples.
+Explain BASE properties.
+What is the difference between relational and document databases?
+Why is SQL Server suitable for Enrollment and Attendance?
+Why is MongoDB suitable for Course Content and Learner Feedback?
+What is Polyglot Persistence?
+What are the four SQL Server system databases?
+What are the three MongoDB system databases?
+Explain the difference between DELETE, TRUNCATE and DROP.
+Task 6 – SQL Data Types and Constraints
+Write SQL examples demonstrating:
+INT
+VARCHAR
+DATE
+DECIMAL
+BIT
+DATETIME
+Demonstrate the following constraints with examples:
+PRIMARY KEY
+FOREIGN KEY
+UNIQUE
+NOT NULL
+CHECK
+DEFAULT
+Explain the purpose of each constraint.
+Submission Requirements
+Submit the following files:
+File Name	Description
+schema.sql	SQL Server table creation scripts
+seed_data.sql	SQL Server sample data
+collections.js	MongoDB collection creation and validation
+seed_data.js	MongoDB sample documents
+ERD.png or PDF	Entity Relationship Diagram
+README.md	Explanation of database design and execution steps
+Also attach:
+Screenshots of SQL Server execution.
+Screenshots of MongoDB collections and documents.
+Screenshots of successful CRUD operations.
+Screenshots of deliberately failed constraint and validation tests.
+Evaluation Criteria
+Area	Marks
+SQL Server database and table design	20
+Normalization and ER diagram	15
+SQL queries and constraints	20
+MongoDB CRUD operations	20
+MongoDB schema validation	10
+Conceptual explanations and documentation	15
+Total	100
+Instructions:
+Write and execute your own queries.
+Use meaningful sample data.
+Do not submit only screenshots; include source code.
+Verify that your SQL and MongoDB commands execute correctly.
+Deadline: Before the next training session.
+ 

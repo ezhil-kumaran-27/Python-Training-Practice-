@@ -1,0 +1,45 @@
+[{
+  "_id": {
+    "$oid": "6b253548f67b6411f1a08a93"
+  },
+  "course_id": 201,
+  "course_name": "Python Foundation",
+  "module": "Introduction to Python",
+  "topics": [
+    "Variables",
+    "Data Types",
+    "Loops"
+  ],
+  "duration_hours": 10,
+  "is_active": true
+},
+{
+  "_id": {
+    "$oid": "6b253551f67b6411f1a08a94"
+  },
+  "course_id": 202,
+  "course_name": "Java Development",
+  "module": "Java Basics",
+  "topics": [
+    "Variables",
+    "OOP",
+    "Collections"
+  ],
+  "duration_hours": 15,
+  "is_active": true
+},
+{
+  "_id": {
+    "$oid": "6b253551f67b6411f1a08a95"
+  },
+  "course_id": 203,
+  "course_name": "SQL Database",
+  "module": "Database Fundamentals",
+  "topics": [
+    "SQL",
+    "Joins",
+    "Normalization"
+  ],
+  "duration_hours": 12,
+  "is_active": true
+}]

@@ -1,6 +1,6 @@
 scores = [10, 20, 30, 40, 50, 60, 70]
 target = 90
-def tow_sum(scores, target):
+def two_sum(scores, target):
     left = 0
     right = len(scores) - 1
     while left < right:

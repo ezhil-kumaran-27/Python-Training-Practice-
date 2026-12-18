@@ -1,0 +1,33 @@
+[{
+  "_id": {
+    "$oid": "6b253571f67b6411f1a08a99"
+  },
+  "user_id": 101,
+  "action": "Login",
+  "activity_date": {
+    "$date": "2026-12-18T00:00:00.000Z"
+  },
+  "details": "Learner logged into TMS"
+},
+{
+  "_id": {
+    "$oid": "6b253571f67b6411f1a08a9a"
+  },
+  "user_id": 102,
+  "action": "Enrollment",
+  "activity_date": {
+    "$date": "2026-12-18T00:00:00.000Z"
+  },
+  "details": "Learner enrolled in Python"
+},
+{
+  "_id": {
+    "$oid": "6b253571f67b6411f1a08a9b"
+  },
+  "user_id": 103,
+  "action": "Course View",
+  "activity_date": {
+    "$date": "2026-12-18T00:00:00.000Z"
+  },
+  "details": "Learner viewed SQL course"
+}]
