@@ -1,0 +1,57 @@
+Doing Scrum - Sprint Simulation	
+ 
+"NEW - trainees run the ceremonies themselves on the capstone backlog:
+
+Sprint Planning simulation - agree the Sprint Goal, select stories, break them into tasks, commit
+
+Daily Stand-up simulation - 3 questions, strict timebox, raising a real impediment
+
+Backlog Refinement session on the next sprint's stories
+
+Handling an impediment injected by the trainer (a blocked dependency)
+
+Re-prioritising the backlog after a changed business requirement (course waitlist added mid-sprint)
+
+Sprint Review - demo against acceptance criteria, with the trainer acting as Product Owner
+
+Sprint Retrospective - what went well / what to improve / action items
+
+Calculating velocity from completed story points and reading a burndown
+
+Sprints 1-4 then run for real across the rest of this programme (Days 5-22)"
+ 
+ 
+Agile & DevOps/CI-CD Culture	
+ 
+"How Agile Enables Continuous Delivery
+
+Role of Automation in Agile Teams
+
+Agile-DevOps Alignment
+
+Practical: map the capstone Definition of Done onto a build pipeline - lint, unit test, code review, merge"
+ 
+ 
+Agile in Distributed & Remote Teams	
+ 
+"Async Standups & Communication
+
+Tools for Distributed Agile (JIRA, Confluence, Slack)
+
+Challenges & Best Practices
+
+Practical: run one stand-up in written async format and compare it with the live one"
+ 
+Agile Practical Assessment & Interview Readiness	
+ 
+"NEW - closing practical session:
+
+Each trainee is assessed on the artifacts they produced: vision, backlog, user stories, acceptance criteria, DoD/DoR, estimates and sprint board
+
+Individual interview-style Q&A: explain Agile, explain Scrum, explain the three roles, explain each ceremony and its timebox, explain product backlog vs sprint backlog, explain sprint goal, explain story points and estimation, explain Definition of Done vs Definition of Ready, explain impediments, explain velocity, explain what happens in a retrospective, a sprint review, a daily stand-up and backlog refinement
+
+Common interview traps: 'is Scrum Master a manager?', 'who prioritises the backlog?', 'what if the sprint scope changes mid-sprint?'
+
+Sprint 1 kick-off: the sprint goal for the SQL Server + MongoDB database layer is committed"
+
+ 

@@ -1,0 +1,245 @@
+Doing Scrum - Sprint Simulation	
+ 
+"NEW - trainees run the ceremonies themselves on the capstone backlog:
+Sprint Planning simulation - agree the Sprint Goal, select stories, break them into tasks, commit
+Daily Stand-up simulation - 3 questions, strict timebox, raising a real impediment
+Backlog Refinement session on the next sprint's stories
+Handling an impediment injected by the trainer (a blocked dependency)
+Re-prioritising the backlog after a changed business requirement (course waitlist added mid-sprint)
+Sprint Review - demo against acceptance criteria, with the trainer acting as Product Owner
+Sprint Retrospective - what went well / what to improve / action items
+Calculating velocity from completed story points and reading a burndown
+Sprints 1-4 then run for real across the rest of this programme (Days 5-22)"
+ 
+Agile & DevOps/CI-CD Culture	
+ 
+"How Agile Enables Continuous Delivery
+Role of Automation in Agile Teams
+Agile-DevOps Alignment
+Practical: map the capstone Definition of Done onto a build pipeline - lint, unit test, code review, merge"
+ 
+Agile in Distributed & Remote Teams	
+ 
+"Async Standups & Communication
+Tools for Distributed Agile (JIRA, Confluence, Slack)
+Challenges & Best Practices
+Practical: run one stand-up in written async format and compare it with the live one"
+ 
+Agile Practical Assessment & Interview Readiness	
+ 
+"NEW - closing practical session:
+Each trainee is assessed on the artifacts they produced: vision, backlog, user stories, acceptance criteria, DoD/DoR, estimates and sprint board
+Individual interview-style Q&A: explain Agile, explain Scrum, explain the three roles, explain each ceremony and its timebox, explain product backlog vs sprint backlog, explain sprint goal, explain story points and estimation, explain Definition of Done vs Definition of Ready, explain impediments, explain velocity, explain what happens in a retrospective, a sprint review, a daily stand-up and backlog refinement
+Common interview traps: 'is Scrum Master a manager?', 'who prioritises the backlog?', 'what if the sprint scope changes mid-sprint?'
+Sprint 1 kick-off: the sprint goal for the SQL Server + MongoDB database layer is committed"
+
+-----
+Team Members:-
+1. Giri N
+2. Kiruthika
+3. Subash
+4. Arunaprabha
+
+------
+Spring 0 is planning
+ 
+spring 1 for the SQL Server and MongoDB database layer
+ ------
+Establish the initial database layer for TMS by creating the required SQL Server and 
+MongoDB structures and verifying database connectivity. 
+Store learner information,Store course information,Store attendance records, database connectivity
+------
+1) One Manual Activity that can be automated
+ 
+2) One Advantage of CI/CD
+ 
+3) One way CI/CD supports the defination of done
+
+----------
+Practical Exercise: Training Management System (TMS)
+Duration: 60 Minutes
+Project: Training Management System
+Methodology: Agile Scrum
+Tool: JIRA
+1. Business Problem Statement
+A training institute currently manages its training operations using spreadsheets, emails and manual records.
+The institute faces several challenges:
+Learner information is maintained in multiple spreadsheets.
+Course details are difficult to track and update.
+Learners are enrolled manually into different courses and batches.
+Duplicate enrollments sometimes occur.
+Trainers maintain attendance records manually.
+Assessment scores are maintained separately.
+Generating learner performance and attendance reports takes significant time.
+Administrators do not have a centralised view of training activities.
+The institute wants to develop a Training Management System (TMS) to centralise and simplify its training operations.
+2. Business Objective
+Develop a centralised application that enables administrators, trainers and learners to manage training activities efficiently.
+The system should support:
+Learner Management
+Course Management
+Batch Management
+Enrollment Management
+Attendance Management
+Assessment Management
+Reporting and Analytics
+3. Your Tasks
+Task 1 – Understand the Problem
+Identify:
+Business problems.
+Target users.
+Business goals.
+Expected benefits.
+Task 2 – Product Vision
+Write a one-sentence Product Vision explaining:
+What product you are building.
+Who will use it.
+What value it will provide.
+Task 3 – Create Product Backlog
+Identify at least 5 Epics and create relevant User Stories.
+Use this format:
+As a [role], I want [goal], so that [benefit].
+Task 4 – Acceptance Criteria
+Write at least 2 Acceptance Criteria for each User Story using Given–When–Then.
+Task 5 – Apply INVEST
+Review every User Story against:
+Independent
+Negotiable
+Valuable
+Estimable
+Small
+Testable
+Improve any weak stories.
+Task 6 – Prioritisation and Estimation
+Assign MoSCoW priorities.
+Estimate using Fibonacci Story Points: 1, 2, 3, 5, 8.
+Task 7 – Scrum Planning
+Prepare:
+Definition of Ready (DoR).
+Definition of Done (DoD).
+Sprint Goal.
+Sprint Backlog.
+Technical task breakdown.
+4. Expected Deliverables
+Submit the following through your JIRA project:
+Product Vision.
+Product Backlog.
+Minimum 5 Epics.
+Minimum 10 User Stories.
+Acceptance Criteria for every Story.
+INVEST review.
+MoSCoW priorities.
+Fibonacci Story Point estimates.
+DoR and DoD.
+Sprint 1 Goal and Sprint Backlog.
+5. Discussion Questions
+Be prepared to answer:
+Why does the institute need a TMS?
+Who are the main users?
+Which features are most important for the first release?
+How would you prevent duplicate enrollment?
+How would you track learner attendance?
+How would Agile help deliver this application incrementally?
+Submission: Present your problem understanding, Product Vision and JIRA backlog to the trainer.
+Note: Focus on requirement analysis, Agile artifacts and Scrum planning. Coding is not required for this exercise.
+------
+Day 4 – Homework Assignment
+Training Management System (TMS) – Agile & Scrum
+Project: Training Management System
+Tools: JIRA
+Methodology: Agile Scrum
+Task 1: Complete Sprint 1 Backlog
+Using your existing TMS JIRA project:
+Review your Product Backlog.
+Select User Stories for Sprint 1.
+Define a clear Sprint Goal.
+Break each selected Story into technical Tasks.
+Assign Story Points to each Story.
+Identify dependencies and possible impediments.
+Update your Sprint 1 backlog in JIRA.
+Task 2: Enrollment Management – User Stories
+Create at least 3 User Stories under the Enrollment Management Epic.
+Suggested functionalities:
+Enroll a learner into a course.
+Prevent duplicate enrollment.
+View learner enrollment details.
+For each Story:
+Use the As a / I want / So that format.
+Write at least 2 Acceptance Criteria using Given–When–Then.
+Apply INVEST criteria.
+Assign MoSCoW priority.
+Estimate using Fibonacci Story Points.
+Task 3: Attendance Management – User Stories
+Create at least 3 User Stories under the Attendance Management Epic.
+Suggested functionalities:
+Record daily attendance.
+Update attendance records.
+View attendance reports.
+Follow the same User Story, Acceptance Criteria, INVEST, prioritisation and estimation requirements.
+Task 4: Scrum Simulation Documentation
+Prepare the following based on today's simulation:
+A. Impediment Log
+Scenario: SQL Server database access is unavailable.
+Document:
+Impediment description.
+Impact on Sprint Goal.
+Person responsible for coordinating resolution.
+Action taken.
+Current status.
+B. Sprint Retrospective
+Answer:
+What went well?
+What did not go well?
+What should be improved?
+Write at least 2 actionable improvement items.
+C. Mid-Sprint Change
+Scenario: The Product Owner requests Course Waitlist Management during the Sprint.
+Explain:
+How should the team handle the new requirement?
+Who should discuss the change?
+How will the team protect the Sprint Goal?
+Task 5: Agile and DevOps
+For the TMS project:
+Explain Continuous Integration and Continuous Delivery.
+Identify 3 activities that can be automated.
+Map the Definition of Done to these CI/CD stages:
+Code Commit
+Linting
+Unit Testing
+Code Review
+Merge
+Task 6: Distributed Agile Teams
+Write one asynchronous Daily Stand-up update using:
+Yesterday: Work completed.
+Today: Planned work.
+Blockers: Issues or dependencies.
+Also explain two differences between live and asynchronous stand-ups.
+Task 7: Interview Preparation
+Prepare answers for these questions:
+What is Sprint Planning?
+What is the purpose of Daily Scrum?
+What happens during Backlog Refinement?
+What is the difference between Sprint Review and Sprint Retrospective?
+What is an impediment?
+How is Sprint Velocity calculated?
+What does a Burndown Chart show?
+What happens when a new requirement arrives during a Sprint?
+What is Continuous Integration?
+How does Agile support DevOps?
+Submission Checklist
+Submission: Share your updated JIRA board and homework document with the trainer.
+Important: Focus on practical Scrum implementation, requirement understanding, team collaboration and JIRA usage. Coding is not required for this homework.
+Interview questions prepared.
+Async Stand-up update prepared.
+CI/CD mapping completed.
+Retrospective action items documented.
+Impediment Log completed.
+Story Points estimated.
+MoSCoW priorities assigned.
+INVEST criteria reviewed.
+Acceptance Criteria added.
+Minimum 3 Attendance User Stories created.
+Minimum 3 Enrollment User Stories created.
+Sprint Goal documented.
+Sprint 1 backlog updated in JIRA.
+--------------

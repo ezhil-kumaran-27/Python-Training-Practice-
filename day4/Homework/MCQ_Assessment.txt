@@ -1,0 +1,319 @@
+Python Foundation & Agile/Scrum Training
+MCQ Assessment – Day 1 to Day 4
+Total Questions: 60
+Total Marks: 60
+Instructions:
+Select only one correct answer.
+Each question carries 1 mark.
+No negative marking.
+Attempt all questions.
+DAY 1 – Algorithms & Problem Solving
+Q1. What is an algorithm?
+A. A programming language
+->B. A step-by-step procedure to solve a problem
+C. A database
+D. An operating system
+Q2. Which algorithm is suitable for searching an element in an unsorted list?
+A. Binary Search
+->B. Linear Search
+C. Quick Sort
+D. Merge Sort
+Q3. What is the time complexity of Linear Search in the worst case?
+A. O(1)
+B. O(log n)
+->C. O(n)
+D. O(n²)
+Q4. Binary Search works efficiently on which type of data?
+A. Unsorted data
+->B. Sorted data
+C. Random data only
+D. Duplicate data only
+Q5. What is the time complexity of Binary Search in the worst case?
+A. O(n)
+B. O(n²)
+->C. O(log n)
+D. O(1)
+Q6. Which data structure is commonly used to detect duplicate elements efficiently?
+A. List
+->B. Set
+C. Tuple
+D. String
+Q7. Which sorting algorithm follows the Divide and Conquer approach?
+A. Bubble Sort
+->B. Quick Sort
+C. Linear Search
+D. Linear Scan
+Q8. What is the average time complexity of Quick Sort?
+A. O(n)
+->B. O(n log n)
+C. O(n²)
+D. O(log n)
+Q9. What does Big-O notation represent?
+A. Exact execution time
+->B. Growth rate of an algorithm
+C. Number of variables
+D. Programming syntax
+Q10. Which approach solves a problem by breaking it into smaller subproblems?
+->A. Divide and Conquer
+B. Linear Search
+C. Hashing
+D. Sequential Execution
+Q11. Dynamic Programming is mainly used when a problem has:
+A. Only one input
+->B. Overlapping subproblems and optimal substructure
+C. No conditions
+D. Only sorted data
+Q12. Which approach makes the locally optimal choice at each step?
+->A. Greedy Algorithm
+B. Binary Search
+C. Linear Search
+D. Hashing
+Q13. What is the purpose of sorting?
+A. To delete all records
+->B. To arrange data in a particular order
+C. To duplicate data
+D. To encrypt data
+Q14. What is the best-case time complexity of Linear Search?
+A. O(n²)
+B. O(log n)
+->C. O(1)
+D. O(n)
+Q15. Which technique can reduce repeated calculations in Fibonacci using Dynamic Programming?
+A. Recursion without storage
+->B. Memoization
+C. Linear Search
+D. Sorting
+DAY 2 – Data Structures & Advanced Problem Solving
+Q16. What does BST stand for?
+A. Binary Search Technique
+->B. Binary Search Tree
+C. Basic Sorting Tree
+D. Binary Storage Table
+Q17. In a Binary Search Tree, values in the left subtree are generally:
+A. Greater than the root
+->B. Smaller than the root
+C. Always equal to the root
+D. Random
+Q18. Which traversal of a BST produces values in sorted order?
+A. Preorder
+B. Postorder
+->C. Inorder
+D. Level order
+Q19. Which data structure is commonly used to implement BFS?
+A. Stack
+->B. Queue
+C. Set only
+D. Tree
+Q20. Which data structure is commonly used to implement iterative DFS?
+A. Queue
+->B. Stack
+C. Array only
+D. Hash Table
+Q21. What is the average time complexity of searching in a well-balanced BST?
+A. O(n)
+->B. O(log n)
+C. O(n²)
+D. O(1)
+Q22. What is hashing used for?
+A. Sorting images
+->B. Mapping keys to locations or values
+C. Executing loops
+D. Creating classes
+Q23. What is a hash collision?
+->A. When two keys map to the same hash location
+B. When a program crashes
+C. When a list becomes empty
+D. When a key is deleted
+Q24. Which Python data structure stores unique elements?
+A. List
+B. Tuple
+->C. Set
+D. String
+Q25. What is an adjacency list used for?
+->A. Representing graphs
+B. Sorting arrays
+C. Creating databases
+D. Performing arithmetic
+Q26. BFS is commonly used to find which path in an unweighted graph?
+A. Longest path
+->B. Shortest path in terms of number of edges
+C. Random path
+D. Maximum-weight path
+Q27. What is a cycle in a graph?
+->A. A path that returns to its starting vertex
+B. A node without edges
+C. A disconnected node
+D. A sorted list
+Q28. What is the Two-Pointer technique commonly used for?
+->A. Efficiently processing arrays or strings using two indices
+B. Creating databases
+C. Building operating systems
+D. Managing network connections only
+Q29. Sliding Window is particularly useful for:
+->A. Problems involving contiguous subarrays or substrings
+B. Creating classes
+C. Sorting trees
+D. File encryption
+Q30. Which Python structure is most suitable for storing learner records using learner ID as a key?
+A. Set
+->B. Dictionary
+C. Tuple
+D. String
+DAY 3 – Agile, Scrum, User Stories & Estimation
+Q31. What is Agile?
+A. A programming language
+->B. An iterative and incremental approach to delivering value
+C. A database tool
+D. A testing framework
+Q32. How many values are included in the Agile Manifesto?
+A. 2
+->B. 4
+C. 8
+D. 12
+Q33. Which of the following is a Scrum accountability?
+A. Project Director
+->B. Product Owner
+C. Business Analyst
+D. Database Administrator
+Q34. Who is accountable for maximising product value and effective Product Backlog management?
+A. Scrum Master
+B. Developer
+->C. Product Owner
+D. Tester
+Q35. What is the primary responsibility of a Scrum Master?
+A. Assign tasks to every Developer
+->B. Establish Scrum and support Scrum Team effectiveness
+C. Approve every line of code
+D. Manage employee salaries
+Q36. What is the maximum duration of a Daily Scrum?
+A. 10 minutes
+->B. 15 minutes
+C. 30 minutes
+D. 1 hour
+Q37. Which Scrum event is used to inspect the Increment and adapt the Product Backlog?
+A. Sprint Retrospective
+->B. Sprint Review
+C. Daily Scrum
+D. Sprint Planning
+Q38. What is the main purpose of Sprint Retrospective?
+A. Assign new employees
+->B. Improve team effectiveness and quality
+C. Approve salaries
+D. Create a new company
+Q39. What is the Product Backlog?
+->A. An ordered list of work needed to improve the product
+B. A list of completed bugs only
+C. A list of employee attendance
+D. A coding document
+Q40. What is a User Story?
+A. A technical error report
+->B. A description of functionality from a user's perspective
+C. A database table
+D. A deployment script
+Q41. Which is the correct User Story format?
+A. When / Then / Given
+->B. As a / I want / So that
+C. If / Else / Then
+D. Start / Stop / Continue
+Q42. What does INVEST stand for?
+->A. Independent, Negotiable, Valuable, Estimable, Small, Testable
+B. Integrated, New, Verified, Easy, Simple, Technical
+C. Independent, New, Valid, Easy, Strong, Tested
+D. None of these
+Q43. What does Definition of Done describe?
+->A. Conditions that define the quality of a completed Increment
+B. The project budget
+C. Developer working hours
+D. Sprint meeting schedule
+Q44. Which estimation scale is commonly used in Planning Poker?
+A. Decimal scale only
+->B. Fibonacci sequence
+C. Alphabetical scale
+D. Calendar months
+Q45. Who is responsible for ordering the Product Backlog?
+A. Scrum Master
+B. Developers
+->C. Product Owner
+D. Tester
+DAY 4 – Sprint Simulation, DevOps & Distributed Agile
+Q46. What is the main purpose of Sprint Planning?
+A. Conduct employee interviews
+->B. Define the Sprint Goal and plan the Sprint work
+C. Release the application
+D. Calculate salaries
+Q47. Who creates the Sprint Backlog plan?
+A. Only Product Owner
+B. Only Scrum Master
+->C. Developers
+D. Customers alone
+Q48. What is the primary purpose of Daily Scrum?
+A. Report status to the manager
+->B. Inspect progress towards the Sprint Goal and adapt the plan
+C. Approve leave requests
+D. Assign salaries
+Q49. What is an impediment?
+A. A feature request
+->B. An obstacle that blocks or slows team progress
+C. A completed task
+D. A type of User Story
+Q50. What happens during Backlog Refinement?
+->A. Upcoming backlog items are clarified, split and estimated
+B. Employees are promoted
+C. Application is deleted
+D. Sprint is cancelled automatically
+Q51. What should the team do when a new requirement arrives during a Sprint?
+A. Automatically add it to the Sprint
+B. Ignore the Product Owner
+->C. Discuss and negotiate scope while protecting the Sprint Goal
+D. Stop all development permanently
+Q52. What is the main purpose of Sprint Review?
+->A. Inspect the Sprint outcome with stakeholders and adapt future work
+B. Evaluate employee attendance
+C. Conduct coding interviews
+D. Calculate team salaries
+Q53. What is the main purpose of Sprint Retrospective?
+A. Review team performance for salary decisions
+->B. Identify improvements in team processes and effectiveness
+C. Create Product Vision
+D. Deploy the application
+Q54. How is Sprint Velocity calculated?
+A. Total planned story points
+->B. Total completed story points meeting the Definition of Done
+C. Total number of Developers
+D. Total number of bugs
+Q55. What does a Sprint Burndown Chart show?
+->A. Remaining work over time
+B. Employee salary
+C. Number of meetings
+D. Total project budget
+Q56. What is Continuous Integration (CI)?
+->A. Frequently integrating code changes and validating them through automated builds and tests
+B. Manually testing once a year
+C. Deleting old source code
+D. Writing documentation only
+Q57. Which of the following is a common CI/CD pipeline activity?
+->A. Automated unit testing
+B. Employee recruitment
+C. Salary calculation
+D. Leave approval
+Q58. What is the purpose of an automated build pipeline?
+->A. To automate build, test and delivery activities
+B. To increase manual work
+C. To remove version control
+D. To replace all Developers
+Q59. What is an asynchronous stand-up?
+->A. A written status update shared without requiring everyone to meet at the same time
+B. A meeting that lasts 3 hours
+C. A Sprint Review
+D. A code deployment
+Q60. Which tool is commonly used for Agile backlog and Sprint tracking?
+A. Microsoft Paint
+->B. JIRA
+C. Notepad only
+D. Calculator
+End of Assessment
+Please review your answers before submission.
+Candidate Name: GIRI N
+Date: 17.12.2026
+Score: 60 / 60
+-------------
