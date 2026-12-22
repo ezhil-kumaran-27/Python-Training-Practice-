@@ -1,0 +1,699 @@
+
+Agenda:
+Manipulating Data by Using DML Statements	
+ 
+"Implementing Data Integrity
+
+Using Functions to Customize the Result Set
+
+Using String Functions
+
+Using Date Functions
+
+Using Mathematical Functions
+
+Using System Functions
+
+Demo: Customizing the Result Set
+
+Summarizing and Grouping Data
+
+Summarizing Data by Using Aggregate Functions
+
+Grouping Data (GROUP BY / HAVING)
+
+Demo: Summarizing and Grouping Data"
+ 
+ 
+Querying Data by Using Joins	
+ 
+"Using an Inner Join
+
+Using an Outer Join
+
+Using a Cross Join
+
+Demo: Using Joins
+
+Use basic example and explain diagrammatically the concept of joins.
+
+Explain using real time domain how joins are used with group by, aggregate functions, Subqueries
+
+UPDATED: the MongoDB analogue - $lookup in the aggregation pipeline, and when embedding beats $lookup"
+
+ 
+Mini SQL Assignment – Training Management System
+Duration: 30 Minutes
+Tool: SQL Server + SSMS
+Task 1 – Basic Concepts (5 Minutes)
+Answer briefly:
+What is a database?
+What is the difference between DBMS and RDBMS?
+What is the difference between SQL and NoSQL?
+What are MDF and LDF files?
+What are ACID properties?
+Task 2 – Database and Table Creation (10 Minutes)
+Create a database named TMS_PracticeDB.
+Create a table named Learner with these columns:
+Column	Data Type
+Learner_ID	INT
+Learner_Name	VARCHAR(50)
+Email	VARCHAR(100)
+Age	INT
+City	VARCHAR(50)
+Apply:
+PRIMARY KEY on Learner_ID
+NOT NULL on Learner_Name
+UNIQUE on Email
+CHECK on Age (Age greater than 18)
+Task 3 – Insert and Retrieve Data (10 Minutes)
+Insert five learner records.
+Display all learner records.
+Display only Learner_Name and City.
+Display learners from Jodhpur.
+Display learners older than 25.
+Display learners whose names start with 'A'.
+Task 4 – Update and Delete (5 Minutes)
+Update the city of one learner.
+Update the age of one learner.
+Delete one learner record.
+Explain the difference between DELETE, TRUNCATE and DROP.
+Submission
+Save SQL commands in Mini_TMS_Assignment.sql.
+Share screenshots of table creation and query output.
+Be prepared to explain your SQL queries.
+ 
+ 
+task2:
+### Questions
+ 
+1. Display all course names in uppercase.
+
+2. Display each course name and its name length.
+
+3. Display course name, fee and 18% GST amount.
+
+4. Display the current date and time.
+
+5. Display each enrollment ID with its enrollment year and month.
+
+6. Count the total number of learners.
+
+7. Calculate the total and average course fee.
+
+8. Count the total enrollments for each Course_ID.
+
+9. Display only those courses having more than one enrollment.
+
+10. Display the maximum and minimum course fee.
+ 
+### Challenge
+ 
+Display Course_ID and total enrollments, but show only courses having at least two enrollments.
+ 
+
+task 3:--
+ 
+40 Minutes
+ 
+Project: Training Management System (TMS)
+Database: TMS_PracticeDB
+Business scenario
+A training institute wants to generate reports about learners, courses, trainers, batches, and attendance. You are assigned to develop these reports using SQL JOINs.
+Part 1: Practical Questions (30 minutes)
+No.
+	
+Task
+	
+Concept
+	
+Time
+
+
+1
+	
+Display learner names with their batch names.
+	
+INNER JOIN
+	
+4 min
+
+
+2
+	
+Display batch name, course name and trainer name.
+	
+Multiple JOIN
+	
+5 min
+
+
+3
+	
+Display all learners, including learners who have not enrolled.
+	
+LEFT JOIN
+	
+5 min
+
+
+4
+	
+Display all courses, including courses without batches.
+	
+LEFT JOIN
+	
+4 min
+
+
+5
+	
+Display all batches with learner names, even if no learner is enrolled.
+	
+LEFT JOIN / RIGHT JOIN
+	
+4 min
+
+
+6
+	
+Display the total number of learners in each batch.
+	
+JOIN + GROUP BY
+	
+4 min
+
+
+7
+	
+Display learners who were absent from training.
+	
+JOIN + WHERE
+	
+4 min
+Part 2: Bonus Challenge (10 minutes)
+Task 8: Training Performance Report
+Generate a report containing:
+CourseName
+BatchName
+TotalLearners
+TotalPresent
+TotalAbsent
+Requirements:
+Use multiple JOINs.
+Use GROUP BY.
+Use SUM(CASE WHEN...) for attendance counting.
+Submission requirements
+Candidates must submit:
+SQL queries for all 8 tasks.
+Output screenshots for Tasks 2, 6 and 8.
+One-line explanation of each JOIN used.
+Evaluation criteria
+Criteria
+	
+Marks
+
+
+Correct JOIN syntax
+	
+20
+
+
+Correct table relationships
+	
+20
+
+
+Correct output
+	
+20
+
+
+GROUP BY and aggregate functions
+	
+20
+
+
+Bonus challenge
+	
+20
+
+
+Total
+	
+100
+ 
+ 
+Revision:---
+1. Introduction to Databases
+
+2. DBMS and RDBMS
+
+3. SQL vs NoSQL
+
+4. Advantages and Disadvantages of SQL
+
+5. SQL Server 2025 Installation and Configuration
+
+6. SSMS and VS Code MSSQL Extension
+
+7. Connecting to SQL Server
+
+8. SQL Server System Databases
+
+   - master
+
+   - model
+
+   - msdb
+
+   - tempdb
+
+9. SQL Server Database Files – MDF, NDF, LDF
+
+10. SQL Sublanguages
+
+    - DDL
+
+    - DML
+
+    - DQL
+
+    - DCL
+
+    - TCL
+
+11. ACID Properties
+
+12. BASE vs ACID
+
+13. Database Normalization
+
+    - 1NF
+
+    - 2NF
+
+    - 3NF
+
+    - BCNF
+
+14. Insert, Update and Delete Anomalies
+
+15. ER Model to Physical Database Schema
+
+16. Creating Databases
+
+17. Renaming Databases
+
+18. Dropping Databases
+
+19. SQL Server Data Types
+
+20. Creating and Modifying Tables
+
+21. Constraints
+
+    - PRIMARY KEY
+
+    - FOREIGN KEY
+
+    - UNIQUE
+
+    - NOT NULL
+
+    - CHECK
+
+    - DEFAULT
+
+22. Referential Actions
+
+23. DELETE vs TRUNCATE vs DROP
+
+24. INSERT, SELECT, UPDATE and DELETE
+
+25. WHERE Clause
+
+26. Retrieving Specific Columns and Rows
+ 
+1. Implementing Data Integrity
+
+2. SQL Functions
+
+3. Functions to Customize Result Sets
+
+4. String Functions
+
+   - UPPER()
+
+   - LOWER()
+
+   - LEN()
+
+   - LEFT()
+
+   - RIGHT()
+
+   - SUBSTRING()
+
+   - LTRIM()
+
+   - RTRIM()
+
+   - TRIM()
+
+   - REPLACE()
+
+   - CHARINDEX()
+
+   - CONCAT()
+
+5. Date Functions
+
+   - GETDATE()
+
+   - SYSDATETIME()
+
+   - YEAR()
+
+   - MONTH()
+
+   - DAY()
+
+   - DATEADD()
+
+   - DATEDIFF()
+
+   - DATENAME()
+
+   - DATEPART()
+
+   - EOMONTH()
+
+   - CAST()
+
+   - CONVERT()
+
+6. Mathematical Functions
+
+   - ROUND()
+
+   - CEILING()
+
+   - FLOOR()
+
+   - ABS()
+
+   - POWER()
+
+   - SQRT()
+
+   - RAND()
+
+7. System Functions
+
+   - DB_NAME()
+
+   - SUSER_SNAME()
+
+   - USER_NAME()
+
+   - ISNULL()
+
+   - COALESCE()
+
+   - NULLIF()
+
+   - @@ROWCOUNT
+
+8. NULL Handling
+
+9. Aggregate Functions
+
+   - COUNT()
+
+   - SUM()
+
+   - AVG()
+
+   - MIN()
+
+   - MAX()
+
+10. GROUP BY
+
+11. HAVING
+
+12. WHERE vs HAVING
+
+13. INNER JOIN
+
+14. OUTER JOIN
+
+    - LEFT JOIN
+
+    - RIGHT JOIN
+
+    - FULL OUTER JOIN
+
+15. CROSS JOIN
+
+16. Joins with GROUP BY and Aggregate Functions
+
+17. Joins with Subqueries
+
+Day 7 – Advanced Joins and Subqueries
+
+1. Equi Join
+
+2. Self Join
+
+3. Advanced Join Queries
+
+4. Single-Row Subqueries
+
+5. Multiple-Row Subqueries
+
+6. Nested Subqueries
+
+7. IN Operator
+
+8. EXISTS Operator
+
+9. ANY Operator
+
+10. ALL Operator
+
+11. Subqueries with Joins
+
+12. Multi-table Business Queries
+
+
+practise working of all the function :----
+
+use TMS_Training_DB;
+ 
+select * from Learner;
+ 
+exec sp_help Learner;
+ 
+select * from Trainer;
+ 
+exec sp_help Trainer;
+ 
+select * from Enrollment;
+ 
+exec sp_help Enrollment;
+ 
+select * from Course;
+ 
+exec sp_help Course;
+ 
+select * from Batch;
+ 
+exec sp_help Batch;
+ 
+select * from Attendance;
+ 
+exec sp_help Attendance;
+ 
+select * from Assessment_Score;
+ 
+exec sp_help Assessment_Score;
+ 
+select Learner_Name , UPPER(Learner_Name) As Upper_name from Learner;
+
+select Learner_Name , Lower(Learner_Name) As Upper_name from Learner;
+
+select Learner_Name , len(Learner_Name) As Name_length from Learner;
+
+select CONCAT(Learner_Name,City) as details from Learner;
+ 
+select Learner_name, SUBSTRING(Learner_Name,2,5) as part_of_name from Learner;
+ 
+select LTRIM (RTRIM(Learner_Name)) as updated_name from Learner;
+ 
+select GETDATE() as current_date_time;
+ 
+select Enrollment_ID, Enrollment_Date,Year(Enrollment_Date) as en_year,Month(Enrollment_Date) as en_month from Enrollment;
+ 
+select Course_Name, Fee, ROUND(Fee*0.18,2) as GST_Amount,CEILING(fee*1.18) as Round_Total from Course;
+ 
+Select Learner_Name, ISNULL(City,'Unknown') as City from Learner;
+ 
+Select Learner_Name, ISNULL(City,'Not Provided') as City from Learner;
+ 
+select DB_NAME() as dbname;
+ 
+ 
+select COUNT(*) as Total_learners from Learner;
+ 
+Select AVG(Age) as Average_age,MIN(Age) as Minimum_Age, Max(Age) Maximum_Age from Learner;
+
+select Course_ID, Count(*) as Total_Enrollments from Enrollment group by Course_ID;
+ 
+select Course_ID, Count(*) as Total_Enrollments from Enrollment group by Course_ID having count(*)>1;
+ 
+ 
+ 
+ select L.learner_ID,L.Learner_Name,E.Enrollment_ID 
+
+from Learner L inner join Enrollment E on L.Learner_ID=E.Learner_ID;
+ 
+select L.Learner_Name,E.Enrollment_ID 
+
+from Learner L Left join Enrollment E on L.Learner_ID=E.Learner_ID;
+ 
+select L.Learner_Name,E.Enrollment_ID 
+
+from Learner L Right join Enrollment E on L.Learner_ID=E.Learner_ID;
+ 
+select L.Learner_Name,E.Enrollment_ID 
+
+from Learner L full outer join Enrollment E on L.Learner_ID=E.Learner_ID;
+ 
+select L.Learner_Name,C.Course_Name 
+
+from Learner L Cross join Course C;
+ 
+select C.Course_Name, Count(E.Enrollment_ID) As Total_enrollements
+
+from Course C Left join Enrollment E on C.Course_ID=E.Course_ID group by C.Course_Name;
+
+
+
+MCQ Assessment:
+
+Q1. Which clause filters records before grouping?
+A. HAVING
+B. WHERE
+C. ORDER BY
+D. GROUP BY
+ 
+Q2. Which clause filters grouped results?
+A. WHERE
+B. SELECT
+C. HAVING
+D. JOIN
+ 
+Q3. What does COUNT(*) count?
+A. Only non-NULL values
+B. All rows
+C. Only unique rows
+D. Only numeric values
+ 
+Q4. Does AVG(column) include NULL values?
+A. Yes
+B. No
+C. Only sometimes
+D. It gives an error
+ 
+Q5. Which statement is correct about GROUP BY?
+A. It sorts rows automatically
+B. Every non-aggregated selected expression must be grouped
+C. It removes NULL values
+D. It updates records
+ 
+Q6. Which function converts text to uppercase?
+A. LOWER()
+B. UPPER()
+C. LEN()
+D. TRIM()
+ 
+Q7. Which function calculates the difference between two dates?
+A. DATEADD()
+B. GETDATE()
+C. DATEDIFF()
+D. YEAR()
+ 
+Q8. Which function adds days to a date?
+A. DATEADD()
+B. DATEDIFF()
+C. MONTH()
+D. LEN()
+ 
+Q9. Which join returns all records from the left table?
+A. INNER JOIN
+B. CROSS JOIN
+C. LEFT JOIN
+D. RIGHT JOIN
+ 
+Q10. Which join produces a Cartesian product?
+A. INNER JOIN
+B. CROSS JOIN
+C. LEFT JOIN
+D. FULL JOIN
+ 
+Q11. What is the MongoDB equivalent of filtering rows with WHERE?
+A. $group
+B. $lookup
+C. $match
+D. $sort
+ 
+Q12. Which MongoDB stage combines documents from another collection?
+A. $project
+B. $lookup
+C. $limit
+D. $unwind
+
+
+-----------------------------------------------------------
+LMS/TMS Project – Status After Day 6
+1. SQL Server – Database: TMS_DB
+Created and populated the following 7 tables:
+Learner
+Course
+Trainer
+Batch
+Enrollment
+Attendance
+Assessment_Score
+Operations covered:
+Database and table creation (DDL)
+INSERT, SELECT, UPDATE and DELETE (DML)
+Primary Key, Foreign Key, UNIQUE, NOT NULL, CHECK and DEFAULT constraints
+String, Date, Mathematical and System Functions
+Aggregate Functions: COUNT, SUM, AVG, MIN, MAX
+GROUP BY and HAVING
+INNER JOIN, OUTER JOIN and CROSS JOIN (in progress)
+2. MongoDB – Database: TMS_DB
+Collections:
+course_content
+learner_feedback
+activity_log
+Operations covered:
+Create database and collections
+insertOne(), insertMany()
+find(), findOne()
+updateOne(), deleteOne()
+Aggregation Pipeline: $match, $group, $sort, $project
+$lookup – combining documents from collections
+3. Reporting Module – In Progress
+Working towards:
+Learner enrollment report
+Course-wise enrollment count
+Learner attendance and attendance percentage
+Trainer-wise batch summary
+Assessment score report
+Current milestone: Database design, relationships, sample data and CRUD operations completed. SQL joins and MongoDB reporting are being developed as part of Capstone Sprint 1 – Increment 2.
+ 
+ 
