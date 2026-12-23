@@ -1,0 +1,787 @@
+Agenda:---
+1) Querying Data by Subqueries contd..	
+ 
+"Using Correlated Subqueries
+
+Demo: Using Subqueries
+
+Joins with subqueries
+
+Joins with group by
+
+Common Table Expressions (WITH) in SQL Server 2025
+
+UPDATED: the MongoDB analogue for a CTE - a named intermediate $facet/$lookup stage kept readable with pipeline variables"
+ 
+2) Window Functions	
+ 
+"ROW_NUMBER, RANK, DENSE_RANK
+
+Partitioning Data with the OVER Clause
+
+Real-world Reporting Use Cases"
+ 
+3) Transactions & ACID Properties	
+ 
+"ACID Principles
+
+BEGIN TRAN, COMMIT, ROLLBACK, SAVEPOINT
+
+Transaction Isolation Levels Overview
+
+Autocommit behaviour in SQL Server 2025
+
+UPDATED: MongoDB multi-document transactions (sessions) - when they are needed and their cost, versus SQL Server's native transaction model
+
+Practical (capstone): the enroll-a-learner transaction - the seat count update and the enrollment insert must succeed or fail together, demonstrated with a rollback"
+
+ -------------------------------------------------------------------
+
+tasks:
+1) Coursewise enrollment summery
+2) Trainer wise batch summery
+3) Learner-wise average assessment score
+
+select C.Course_Name,L.Learner_Name,A.Score, DENSE_RANK() Over(
+
+Partition by C.Course_ID order by A.Score DESC) as Course_Rank 
+
+from Learner L join Enrollment E 
+
+on L.Learner_ID=E.Learner_ID join Course C on E.Course_ID = C.Course_ID
+
+join Assessment_Score A on E.Enrollment_ID=A.Enrollment_ID;
+ 
+ 
+ 
+ 
+using this query try to add Trainer name also
+
+
+Notes:
+
+select * from Learner where Learner_ID not in (select Learner_ID from Enrollment);
+
+select * from Learner where exists (select 1 from Enrollment);
+
+--Business Requirement:- Display Learner names and their enrollment IDs--
+
+select L.Learner_ID,L.Learner_Name,E.Enrollment_ID,E.Enrollment_Date 
+
+from Learner L Inner join Enrollment E on L.Learner_ID=E.Learner_ID;
+ 
+--Business Requirement:- Display each enrollemnt with its course name and fee--
+
+select E.Enrollment_ID, E.Learner_ID, C.Course_Name,C.Fee
+
+from Enrollment E inner join Course C on E.Course_ID=C.Course_ID;
+ 
+--Which Trainer Assign to each batch
+
+select B.Batch_ID, B.Batch_Name ,T.Trainer_Name 
+
+from Batch B inner join Trainer T on B.Trainer_ID=T.Trainer_ID;
+ 
+--Display enrollment IDs and attendance dates and status
+
+select E.Enrollment_ID, E.Learner_ID, A.Attendance_Date, A.Status from 
+
+Enrollment E inner join Attendance A on E.Enrollment_ID=A.Attendance_ID;
+ 
+-- Display Learner name, course name and enrollment date
+
+select L.Learner_Name,C.Course_Name,E.Enrollment_Date 
+
+from Learner L inner join Enrollment E on L.Learner_ID=E.Learner_ID 
+
+inner join Course C on E.Course_ID= C.Course_ID;
+ 
+--Find batches for same course
+
+select * from Batch;
+
+insert into Batch values(104,'Python Full Stack',1,1);
+
+select B1.Batch_Name as First_Batch, B2.Batch_Name as Second_Batch, B1.Course_ID from Batch B1 inner join
+
+Batch B2 on B1.Course_ID=B2.Course_ID where B1.Batch_ID<B2.Batch_ID;
+ 
+--batches assigned to same trainer
+
+select B1.Batch_Name as Batch_1,B2.Batch_Name as Batch_2,B1.Trainer_ID from Batch B1 
+
+inner join Batch B2 on B1.Trainer_ID=B2.Trainer_ID where B1.batch_ID<B2.Batch_ID;
+ 
+select Course_name,Fee from Course where Fee>(select AVG(Fee) from Course);
+ 
+select Course_Name,Fee from Course where Fee=(Select max(fee) from Course);
+ 
+ 
+select Learner_ID,Learner_Name from Learner where Learner_ID IN(select
+
+Learner_ID from Enrollment);
+ 
+select Course_ID,Course_Name from Course where Course_ID Not in 
+
+(select Course_ID from Enrollment);
+ 
+ 
+select * from Learner;
+
+insert into Course values(4,'Web development',40,25000);
+ 
+ 
+--In,Exists,Any
+
+--find learners enrolled in python or java courses
+ 
+select L.Learner_ID,L.Learner_Name from Learner L 
+
+where not Exists (select 1 from Enrollment E where E.Learner_ID=L.Learner_ID);
+ 
+--courses that have no enrollments
+
+--Any
+ 
+select Course_name,Fee from Course where fee> 
+
+Any(select Fee from Course where Course_Name<>'Python Foundation');
+ 
+--ALL operator
+ 
+select Course_Name,Fee from Course where Fee>ALL
+
+(Select Fee from Course where 
+
+Course_ID<>(select Course_ID from Course where Course_Name='Python Foundation'));
+ 
+select Course_Name,Fee from Course where Fee>ALL
+
+(Select Fee from Course where Course_Name<>'Python Foundation');
+ 
+ 
+select Learner_ID, Learner_Name from Learner where Learner_ID In (
+
+Select Learner_ID from Enrollment where Course_ID in (
+
+select Course_ID from course where fee=(select Max(fee) from Course)));
+ 
+--find trainers handling more batches than the average trainer
+
+--non co related sub query
+
+select Course_Name, Fee from Course where Fee>(select AVG(fee) from Course);
+ 
+-- co related subquery
+
+select L.Learner_ID, L.Learner_Name from Learner L where exists 
+
+(select 1 from Enrollment E where E.Learner_ID=L.Learner_ID);
+ 
+ 
+ 
+select C.Course_ID, C.Course_Name,Count(E.Enrollment_ID) as Total_Enrollments 
+
+from Course C left join Enrollment E on C.Course_ID=E.Course_ID 
+
+Group by C.Course_ID, C.Course_Name having 
+
+COUNT(E.Enrollment_ID)>(select AVG(CAST(TotalCount as decimal(10,2))) 
+
+from (select count(E2.Enrollment_ID) as TotalCount from Course C2 left join 
+
+Enrollment E2 on C2.Course_ID=E2.Course_ID group by C2.Course_ID) as CourseCounts);
+ 
+--with CTE_Name as {
+
+--select columns from Table_Name
+
+--}
+ 
+--select * from CTE_Name;
+ 
+with CourseWiseEnrollment as (
+
+select C.Course_ID,C.Course_Name,Count(E.Enrollment_ID) 
+
+as Total_enrollments from Course C left join Enrollment E 
+
+on C.Course_ID = E.Course_ID group by C.Course_ID, C.Course_Name)
+ 
+select * from CourseWiseEnrollment order by Total_enrollments DESC;
+ 
+--Learner Assessment report
+
+with LearnerPerformance as (select L.Learner_ID, L.Learner_Name, 
+
+AVG(CAST(A.score as decimal(10,2))) as Average_Score from 
+
+Learner L join Enrollment E on L.Learner_ID=E.Learner_ID join 
+
+Assessment_Score A on E.Enrollment_ID=A.Enrollment_ID group by L.Learner_ID,L.Learner_Name)
+
+select * from LearnerPerformance order by Average_Score DESC;
+ 
+ 
+--Row number
+
+select L.Learner_Name,A.Score,ROW_NUMBER() over(order by A.Score DESC) 
+
+as Row_number from Learner L join Enrollment E on 
+
+L.Learner_ID = E.Learner_ID join Assessment_Score A 
+
+on E.Enrollment_ID=A.Enrollment_ID;
+ 
+--Rank
+ 
+select L.Learner_Name,A.Score,Rank() over(order by A.Score DESC) 
+
+as Rank from Learner L join Enrollment E on 
+
+L.Learner_ID = E.Learner_ID join Assessment_Score A 
+
+on E.Enrollment_ID=A.Enrollment_ID;
+ 
+ 
+select L.Learner_Name,A.Score,DENSE_RANK() over(order by A.Score DESC) 
+
+as DENSE_RANK from Learner L join Enrollment E on 
+
+L.Learner_ID = E.Learner_ID join Assessment_Score A 
+
+on E.Enrollment_ID=A.Enrollment_ID;
+ 
+--Partition by--
+ 
+select C.Course_Name,L.Learner_Name,A.Score, DENSE_RANK() Over(
+
+Partition by C.Course_ID order by A.Score DESC) as Course_Rank 
+
+from Learner L join Enrollment E 
+
+on L.Learner_ID=E.Learner_ID join Course C on E.Course_ID = C.Course_ID
+
+join Assessment_Score A on E.Enrollment_ID=A.Enrollment_ID;
+ 
+ 
+with BatchPerformance as (
+
+Select B.Batch_ID, B.Batch_Name, Count(E.Enrollment_ID) as 
+
+Total_Learners from Batch B left join Enrollment E on
+
+B.Batch_ID=E.Batch_ID group by B.Batch_ID,B.Batch_Name)
+
+select Batch_ID,Batch_Name,Total_Learners, DENSE_RANK() over (
+
+order by Total_Learners DESC) as Batch_Rank from BatchPerformance order by Batch_Rank;
+ 
+alter table batch add Available_Seats 
+
+int not null constraint DF_Batch_Available default 30;
+ 
+update batch set Available_Seats=1 where Batch_ID=101;
+ 
+select * from batch;
+
+ 
+ACID PROPERIES NOTS:-
+
+
+
+BEGIN TRY
+
+    BEGIN TRANSACTION;
+ 
+    -- Step 1: Reserve one seat only if a seat is available
+
+    UPDATE Batch
+
+    SET Available_Seats = Available_Seats - 1
+
+    WHERE Batch_ID = 101
+
+      AND Available_Seats > 0;
+ 
+    IF @@ROWCOUNT = 0
+
+        THROW 50001, 'No seats available in this batch.', 1;
+ 
+    -- Step 2: Insert enrollment
+
+    INSERT INTO Enrollment
+
+    (   
+
+	    Enrollment_ID,
+
+        Learner_ID,
+
+        Course_ID,
+
+        Batch_ID,
+
+        Enrollment_Date
+
+    )
+
+    VALUES
+
+    (   
+
+	    6,
+
+        106,
+
+        1,
+
+        1,
+
+        GETDATE()
+
+    );
+ 
+    COMMIT TRANSACTION;
+ 
+    PRINT 'Enrollment successful.';
+ 
+END TRY
+
+BEGIN CATCH
+ 
+    IF @@TRANCOUNT > 0
+
+        ROLLBACK TRANSACTION;
+ 
+    PRINT 'Enrollment failed. Transaction rolled back.';
+
+    PRINT ERROR_MESSAGE();
+ 
+END CATCH;
+ 
+
+Mongodb notes:--
+
+db.enrollments  .aggregate([{$lookup:{from:"learners",let:{learnerId:"$learner_id"},pipeline:[{$match:{$expr:{$eq:["learner_id","$$learnerId"]}}} ,{$project:{learner_name:1,city:1}}],as:"learner_details"}},{$project:{learner_id:1,learner_details:1}}]);
+ 
+
+MCQS:
+
+Training Assessment – Day 1 to Day 8
+Project: Training Management System (TMS)
+Total Questions: 50
+Total Marks: 50
+Duration: 60 Minutes
+Instructions: Select the one correct answer for each question. Each question carries 1 mark.
+Day 1 – Problem Solving and Algorithms
+Q1. Which algorithmic approach divides a problem into smaller subproblems, solves them independently and combines their results?
+A. Greedy
+
+B. Divide and Conquer
+
+C. Brute Force
+
+D. Linear Search
+Q2. What is the time complexity of Linear Search in the worst case?
+A. O(1)
+
+B. O(log n)
+
+C. O(n)
+
+D. O(n²)
+Q3. Which searching algorithm requires the input data to be sorted?
+A. Linear Search
+
+B. Binary Search
+
+C. Sequential Search
+
+D. Brute Force Search
+Q4. Which data structure is most suitable for detecting duplicate enrollment IDs efficiently?
+A. List
+
+B. Set
+
+C. Queue
+
+D. Stack
+Q5. Which algorithmic technique solves a problem by storing results of previously solved subproblems?
+A. Greedy
+
+B. Brute Force
+
+C. Dynamic Programming
+
+D. Linear Search
+Q6. What is the average time complexity of Quick Sort?
+A. O(n)
+
+B. O(n log n)
+
+C. O(n²)
+
+D. O(log n)
+Day 2 – Data Structures and Graph Algorithms
+Q7. Which data structure follows the FIFO principle?
+A. Stack
+
+B. Queue
+
+C. Tree
+
+D. Set
+Q8. Which data structure is commonly used in Breadth-First Search (BFS)?
+A. Stack
+
+B. Queue
+
+C. Hash Table
+
+D. Linked List
+Q9. What is the main purpose of a HashMap?
+A. Store elements in sorted order
+
+B. Store key-value pairs for efficient lookup
+
+C. Store elements using FIFO
+
+D. Represent hierarchical data only
+Q10. Which data structure is commonly used to represent a graph?
+A. Adjacency List
+
+B. Single Integer
+
+C. String
+
+D. Stack only
+Q11. Which technique is useful for finding a pair of numbers that add up to a target in a sorted array?
+A. Two-Pointer Technique
+
+B. Binary Tree Traversal
+
+C. Dynamic Programming only
+
+D. Hashing only
+Q12. What is the main purpose of a Sliding Window technique?
+A. Sort an entire dataset
+
+B. Process a continuous portion of data efficiently
+
+C. Search only in a tree
+
+D. Remove all duplicate records
+Day 3 – Agile and Scrum
+Q13. Who is accountable for maximizing product value in Scrum?
+A. Scrum Master
+
+B. Product Owner
+
+C. Developer
+
+D. Project Sponsor
+Q14. What is the maximum duration of a Daily Scrum?
+A. 10 minutes
+
+B. 15 minutes
+
+C. 30 minutes
+
+D. 60 minutes
+Q15. What does INVEST represent in Agile user stories?
+A. Independent, Negotiable, Valuable, Estimable, Small, Testable
+
+B. Integrated, Necessary, Verified, Estimated, Simple, Tested
+
+C. Independent, New, Valuable, Easy, Small, Technical
+
+D. Important, Negotiable, Verified, Effective, Simple, Trackable
+Q16. Which Scrum event is used to inspect the Sprint outcome and adapt the Product Backlog?
+A. Sprint Planning
+
+B. Daily Scrum
+
+C. Sprint Review
+
+D. Sprint Retrospective
+Q17. What is the purpose of the Definition of Done (DoD)?
+A. Define the project budget
+
+B. Describe the quality criteria for a completed Increment
+
+C. Assign tasks to the Product Owner
+
+D. Estimate project duration
+Q18. What is the purpose of Planning Poker?
+A. Assigning employee salaries
+
+B. Estimating the relative size of user stories
+
+C. Tracking attendance
+
+D. Preparing test reports
+Day 4 – Scrum Simulation and DevOps
+Q19. What is the primary purpose of Sprint Planning?
+A. Review the previous sprint only
+
+B. Define the Sprint Goal and plan the work
+
+C. Conduct employee interviews
+
+D. Close the Product Backlog
+Q20. What does CI stand for in CI/CD?
+A. Continuous Integration
+
+B. Code Inspection
+
+C. Central Installation
+
+D. Continuous Inspection
+Q21. What should normally happen when automated tests fail in a CI pipeline?
+A. Automatically deploy the code
+
+B. Ignore the failures
+
+C. Stop the pipeline from progressing through the normal success path
+
+D. Delete the repository
+Q22. What does a Sprint Burndown Chart show?
+A. Employee attendance
+
+B. Remaining work during the sprint
+
+C. Project expenditure only
+
+D. Number of developers
+Q23. What is an impediment in Scrum?
+A. A completed user story
+
+B. An obstacle preventing progress
+
+C. A new Product Owner
+
+D. A sprint celebration
+Day 5 – Database Fundamentals
+Q24. Which of the following is a relational database management system?
+A. MongoDB
+
+B. SQL Server
+
+C. Redis
+
+D. Cassandra
+Q25. Which SQL command is used to create a new table?
+A. INSERT
+
+B. UPDATE
+
+C. CREATE TABLE
+
+D. SELECT
+Q26. What is the purpose of a Primary Key?
+A. Allow duplicate records
+
+B. Uniquely identify each row
+
+C. Store only NULL values
+
+D. Create database backups
+Q27. Which normal form removes partial dependency on a composite candidate key?
+A. 1NF
+
+B. 2NF
+
+C. 3NF
+
+D. 4NF
+Q28. Which SQL command removes all rows from a table without removing its table structure?
+A. DROP
+
+B. TRUNCATE
+
+C. CREATE
+
+D. ALTER
+Q29. Which MongoDB command inserts multiple documents into a collection?
+A. insertOne()
+
+B. insertMany()
+
+C. findOne()
+
+D. updateOne()
+Day 6 – SQL Functions, Grouping, Joins and MongoDB Aggregation
+Q30. Which SQL aggregate function counts the number of records?
+A. SUM()
+
+B. AVG()
+
+C. COUNT()
+
+D. ROUND()
+Q31. Which clause filters grouped records after aggregation?
+A. WHERE
+
+B. ORDER BY
+
+C. HAVING
+
+D. DISTINCT
+Q32. Which JOIN returns matching records from both tables?
+A. INNER JOIN
+
+B. LEFT JOIN
+
+C. RIGHT JOIN
+
+D. CROSS JOIN
+Q33. Which JOIN returns all records from the left table and matching records from the right table?
+A. INNER JOIN
+
+B. LEFT JOIN
+
+C. CROSS JOIN
+
+D. SELF JOIN
+Q34. Which MongoDB aggregation stage filters documents?
+A. $group
+
+B. $sort
+
+C. $match
+
+D. $project
+Q35. What is the purpose of MongoDB $lookup?
+A. Delete documents
+
+B. Join data from another collection
+
+C. Sort documents
+
+D. Rename a database
+Day 7 – Subqueries and Advanced Joins
+Q36. What is a subquery?
+A. A query inside another SQL query
+
+B. A database backup
+
+C. A table constraint
+
+D. A database user
+Q37. Which operator checks whether a subquery returns at least one row?
+A. LIKE
+
+B. EXISTS
+
+C. BETWEEN
+
+D. ORDER BY
+Q38. What is an equi join?
+A. A join using equality between columns
+
+B. A join without a condition
+
+C. A join on unequal values only
+
+D. A join that always returns every row
+Q39. What is a self join?
+A. Joining two databases
+
+B. Joining a table with itself
+
+C. Joining two unrelated servers
+
+D. Joining only primary keys
+Q40. What does the ALL operator mean in a comparison with a subquery?
+A. The condition must be true for every returned value
+
+B. The condition must be true for at least one returned value
+
+C. The query returns all tables
+
+D. The query ignores NULL values automatically
+Day 8 – Correlated Subqueries, CTEs, Window Functions and Transactions
+Q41. What makes a correlated subquery different from a normal subquery?
+A. It always runs without an outer query
+
+B. It references a column from the outer query
+
+C. It cannot use WHERE
+
+D. It always returns multiple rows
+Q42. Which SQL keyword is used to define a Common Table Expression?
+A. TEMP
+
+B. VIEW
+
+C. WITH
+
+D. CREATE
+Q43. Which window function assigns a unique sequential number to every row?
+A. RANK()
+
+B. DENSE_RANK()
+
+C. ROW_NUMBER()
+
+D. COUNT()
+Q44. What is the difference between RANK() and DENSE_RANK() when values are tied?
+A. RANK() leaves gaps; DENSE_RANK() does not
+
+B. DENSE_RANK() leaves gaps; RANK() does not
+
+C. Both always assign unique ranks
+
+D. Both remove duplicate rows
+Q45. What is the purpose of PARTITION BY in a window function?
+A. Delete duplicate records
+
+B. Divide rows into groups for separate calculations
+
+C. Create a new database
+
+D. Commit a transaction
+Q46. Which SQL command permanently saves the changes made within an explicit transaction?
+A. ROLLBACK
+
+B. DELETE
+
+C. COMMIT
+
+D. DROP
+Q47. Which ACID property ensures that all operations in a transaction succeed together or fail together?
+A. Consistency
+
+B. Atomicity
+
+C. Isolation
+
+D. Durability
+Q48. Which SQL command reverses uncommitted changes in a transaction?
+A. COMMIT
+
+B. ROLLBACK
+
+C. UPDATE
+
+D. GRANT
+Q49. What does the READ COMMITTED isolation level prevent?
+A. Reading uncommitted changes made by other transactions
+
+B. Reading committed data
+
+C. Inserting new records
+
+D. Creating tables
+Q50. In the TMS enrollment transaction, why should the seat update and enrollment INSERT be executed in the same transaction?
+A. To make the SQL query shorter
+
+B. To ensure both operations succeed or both are rolled back
+
+C. To remove foreign keys
+
+D. To avoid using a Primary Key
+End of Assessment
+Please review all questions before submission. Each question carries one mark.
+ 
